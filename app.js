@@ -54,6 +54,7 @@ window.APP_STAGE = 'estado';
 let saveTimer;
 let cloudSaveTimer;
 let googleCredential = '';
+const pendingCloudRequests = new Map();
 const CLOUD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwwIzg_N2tu2sqRwfAdMW6g2hV_bE-c5xEVK-vZNOPyLTVl-hfBsySI5J2mpqs6AECQ/exec';
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -76,6 +77,7 @@ function save() {
 
 function cloudRequest(action, data = '') {
   const requestId = crypto.randomUUID();
+  pendingCloudRequests.set(requestId, action);
   const form = document.createElement('form');
   form.method = 'POST'; form.action = CLOUD_ENDPOINT; form.target = 'cloudTransport'; form.style.display = 'none';
   Object.entries({ action, credential: googleCredential, requestId, data }).forEach(([name, value]) => {
@@ -93,8 +95,15 @@ window.handleCredentialResponse = function(response) {
 };
 
 window.addEventListener('message', event => {
-  if (!String(event.origin).endsWith('.googleusercontent.com') && event.origin !== 'https://script.google.com') return;
   const result = event.data || {};
+  const pendingAction = result.requestId && pendingCloudRequests.get(result.requestId);
+  if (!pendingAction) return;
+  const transport = $('#cloudTransport');
+  const fromTransport = event.source === transport?.contentWindow;
+  const trustedOrigin = String(event.origin).endsWith('.googleusercontent.com') || event.origin === 'https://script.google.com';
+  if (!fromTransport && !trustedOrigin) return;
+  if (result.action && result.action !== pendingAction) return;
+  pendingCloudRequests.delete(result.requestId);
   if (!result.ok) {
     $('#loginError').textContent = result.error || 'Não foi possível acessar seus dados.';
     return;
