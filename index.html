@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="allocation-styles.css">
-  <link rel="stylesheet" href="finance-dashboard.css?v=20261206-1">
+  <link rel="stylesheet" href="finance-dashboard.css?v=20261206-2">
 </head>
 <body>
   <main id="cloudApp">
@@ -131,15 +131,17 @@
       </section>
 
       <section class="view" id="view-financeiro">
+        <div id="financeOfficeDashboard">
         <div class="section-intro finance-intro">
           <div><p class="kicker">PAINEL FINANCEIRO &#183; OFICINA</p><h2>O que entrou e saiu da empresa.</h2></div>
           <p>Oficina &#183; receitas de jan&ndash;set pela planilha e out&ndash;dez pelo Asaas. Dezembro parcial at&eacute; 06/12/2026.</p>
         </div>
-        <div class="finance-source-note" role="note"><span>i</span><p>Este painel mostra somente a Oficina. Receitas de janeiro a setembro v&ecirc;m da planilha; outubro, novembro e dezembro foram conferidos no Asaas. A tabela separa despesas operacionais, impostos, investimento e pr&oacute;-labore. Gastos pessoais e aportes n&atilde;o s&atilde;o somados ao faturamento empresarial.</p></div>
+        <div class="finance-source-note" role="note"><span>i</span><p>Este painel mostra somente a Oficina. Receitas de janeiro a setembro v&ecirc;m da planilha; outubro, novembro e dezembro foram conferidos no Asaas. O resumo separa despesas operacionais, reserva fiscal de 5% sobre transfer&ecirc;ncias ao Mercado Pago, investimento de 95% e pr&oacute;-labore. Desde dezembro, o pr&oacute;-labore identificado segue para o Nubank; as transfer&ecirc;ncias hist&oacute;ricas ao Santander ficam nos meses anteriores. Gastos pessoais e aportes n&atilde;o entram no resultado operacional.</p></div>
         <div class="metric-grid finance-metrics">
           <article class="metric-card primary"><span>Receitas recebidas &#183; dez at&eacute; agora</span><strong id="financeRevenue">R$ 0,00</strong><small>Conferido no controle de caixa</small></article>
           <article class="metric-card"><span>Despesas operacionais &#183; dez</span><strong id="financeExpenses">R$ 0,00</strong><small>Sem imposto nem transfer&ecirc;ncia para investimento</small></article>
           <article class="metric-card"><span>Resultado operacional &#183; dez</span><strong id="financeResult">R$ 0,00</strong><small>Receita menos despesas operacionais</small></article>
+          <article class="metric-card"><span>Pr&oacute;-labore &#183; dez</span><strong id="financeProLabore">R$ 0,00</strong><small>Transferido para sua conta Nubank</small></article>
           <article class="metric-card"><span>Separado no m&ecirc;s</span><strong id="financeSetAside">R$ 0,00</strong><small id="financeSetAsideDetail">Impostos e investimentos</small></article>
         </div>
         <div class="finance-grid">
@@ -157,8 +159,46 @@
         </div>
         <article class="panel finance-table-panel">
           <div class="panel-title"><div><span class="section-num">03</span><h3>Resumo mensal</h3></div><span class="finance-updated">06 dez 2026</span></div>
-          <div class="finance-table-wrap"><table class="finance-table"><thead><tr><th>M&ecirc;s</th><th>Receitas</th><th>Despesas operacionais</th><th>Impostos</th><th>Investimento + pr&oacute;-labore</th><th>Resultado operacional</th><th>Fonte</th></tr></thead><tbody id="financeTableBody"></tbody></table></div>
+          <div class="finance-table-wrap"><table class="finance-table"><thead><tr><th>M&ecirc;s</th><th>Receitas</th><th>Despesas operacionais</th><th>Reserva fiscal</th><th>Investimento</th><th>Pr&oacute;-labore</th><th>Resultado operacional</th><th>Fonte</th></tr></thead><tbody id="financeTableBody"></tbody></table></div>
         </article>
+        <article class="panel finance-table-panel finance-expense-detail-panel">
+          <div class="panel-title"><div><span class="section-num">04</span><h3>Despesas por tipo e fornecedor</h3></div><span class="finance-updated">Out&ndash;dez 2026</span></div>
+          <div class="finance-table-wrap"><table class="finance-table finance-detail-table"><thead><tr><th>Per&iacute;odo</th><th>Despesa</th><th>Valor</th><th>Detalhe</th></tr></thead><tbody id="financeExpenseDetailBody"></tbody></table></div>
+          <p class="small-note">Cargas para o cart&atilde;o Asaas s&atilde;o transfer&ecirc;ncias internas; s&oacute; as compras efetivas no cart&atilde;o entram como despesa. O extrato pode identificar a compra como transa&ccedil;&atilde;o do cart&atilde;o, sem informar a loja.</p>
+        </article>
+        </div>
+
+        <div id="financeDivaDashboard" hidden>
+          <div class="section-intro finance-intro">
+            <div><p class="kicker">PAINEL FINANCEIRO &#183; DIVA REBEL</p><h2>Reuni&atilde;o Garantida, vendas e an&uacute;ncios.</h2></div>
+            <p>Dados da aba DIVA REBEL e da aba Alunas Pagas; cobran&ccedil;as conferidas no Payment Link do Asaas.</p>
+          </div>
+          <div class="finance-source-note" role="note"><span>i</span><p>Este painel &eacute; separado da Oficina. A planilha registra 3 alunas pagas e R$ 143,70 em vendas nominais. O Asaas mostra R$ 145,68 processados: dois Pix recebidos (R$ 95,80) e um cart&atilde;o confirmado (R$ 49,88). A diferen&ccedil;a de R$ 1,98 est&aacute; destacada para confer&ecirc;ncia, sem presumir que seja tarifa.</p></div>
+          <div class="metric-grid finance-metrics finance-diva-metrics">
+            <article class="metric-card primary"><span>Vendas nominais registradas</span><strong id="divaCourseRevenue">R$ 143,70</strong><small>3 alunas pagas &#183; R$ 47,90 cada</small></article>
+            <article class="metric-card"><span>Processado no Asaas</span><strong id="divaAsaasGross">R$ 145,68</strong><small>2 Pix recebidos + 1 cart&atilde;o confirmado</small></article>
+            <article class="metric-card"><span>Diferen&ccedil;a a conferir</span><strong id="divaPaymentDifference">R$ 1,98</strong><small>Valor do cart&atilde;o acima do nominal da planilha</small></article>
+            <article class="metric-card"><span>An&uacute;ncios registrados</span><strong id="divaAdSpend">R$ 539,48</strong><small>Investimento listado de jul a dez</small></article>
+            <article class="metric-card"><span>Pre&ccedil;o atual no Asaas</span><strong id="divaCurrentPrice">R$ 58,90</strong><small>Payment Link ativo conferido</small></article>
+          </div>
+          <div class="finance-grid">
+            <article class="panel finance-chart-panel">
+              <div class="panel-title"><div><span class="section-num">01</span><h3>Investimento em an&uacute;ncios</h3></div><span class="finance-period">2026</span></div>
+              <div id="divaAdsChart" class="finance-chart" role="img" aria-label="Investimento mensal em anúncios da Diva Rebel"></div>
+              <div class="finance-legend"><span><i></i>Investimento registrado</span><span class="finance-legend-empty">Vendas conforme a planilha de anúncios</span></div>
+            </article>
+            <article class="panel finance-cash-panel">
+              <div class="panel-title"><div><span class="section-num">02</span><h3>Origem e rastreamento</h3></div></div>
+              <div class="finance-attribution"><strong>UTM das compras</strong><span>N&atilde;o registrada nas linhas atuais de Alunas Pagas</span></div>
+              <div class="finance-attribution"><strong>Resultado atribu&iacute;do pela planilha de an&uacute;ncios</strong><span>3 vendas &#183; R$ 143,70 em out/nov</span></div>
+              <p class="small-note">A planilha mostra o resultado mensal, mas n&atilde;o permite identificar com seguran&ccedil;a qual criativo ou an&uacute;ncio originou cada compra.</p>
+            </article>
+          </div>
+          <article class="panel finance-table-panel">
+            <div class="panel-title"><div><span class="section-num">03</span><h3>Vendas e investimento por m&ecirc;s</h3></div><span class="finance-updated">Fonte: DIVA REBEL</span></div>
+            <div class="finance-table-wrap"><table class="finance-table"><thead><tr><th>M&ecirc;s</th><th>Investimento em an&uacute;ncios</th><th>Vendas no relat&oacute;rio</th><th>Receita nominal atribu&iacute;da</th><th>ROAS calculado</th></tr></thead><tbody id="divaAdsTableBody"></tbody></table></div>
+          </article>
+        </div>
       </section>
 
       <section class="view" id="view-estrutura">
@@ -326,7 +366,7 @@
   <div class="toast" id="toast" role="status"></div>
   <iframe id="cloudTransport" name="cloudTransport" hidden title="Sincronização segura"></iframe>
   <script>window.addEventListener('error',function(e){var el=document.getElementById('loginError');if(el)el.textContent='Falha ao iniciar: '+e.message;});</script>
-  <script src="app.js?v=20261206-1" onload="window.APP_LOADED=true" onerror="document.getElementById('loginError').textContent='Falha ao baixar o sistema.'"></script>
+  <script src="app.js?v=20261206-2" onload="window.APP_LOADED=true" onerror="document.getElementById('loginError').textContent='Falha ao baixar o sistema.'"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </body>
 </html>

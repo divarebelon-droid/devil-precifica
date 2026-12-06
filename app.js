@@ -237,20 +237,65 @@ const financeSnapshot2026 = {
   monthlyRevenue: [530, 320, 380, 400, 2953.11, 1220, 1770, 3263, 3155.20, 3341.89, 2607.94, 660],
   monthlyBreakdown: [
     null, null, null, null, null, null, null, null, null,
-    { operatingExpenses: 818.72, tax: 175.55, investmentTransfer: 994.77, proLabore: 1256.32, personal: 30, aporte: 39 },
-    { operatingExpenses: 833.70, tax: 109.25, investmentTransfer: 619.10, proLabore: 708.70, personal: 30, aporte: 0 },
-    { operatingExpenses: 368.30, tax: 50, investmentTransfer: 283.30, proLabore: 0, personal: 0, aporte: 0 }
+    { operatingExpenses: 575.39, tax: 58.52, investmentTransfer: 1111.80, proLabore: 1479.65, personal: 30, aporte: 39 },
+    { operatingExpenses: 235.40, tax: 19.75, investmentTransfer: 375.30, proLabore: 938.70, personal: 30, aporte: 0 },
+    { operatingExpenses: 35.00, tax: 16.67, investmentTransfer: 316.63, proLabore: 333.30, personal: 0, aporte: 0 }
   ],
-  december: { revenue: 660, operatingExpenses: 368.30, operatingResult: 291.70, tax: 50, investmentTransfer: 283.30, currentBalance: 231.02 }
+  expenseDetails: [
+    { month: 'Out', name: 'Outras despesas operacionais', value: 42.19, detail: '1 lançamento' },
+    { month: 'Out', name: 'Ebanx', value: 163.20, detail: '3 lançamentos' },
+    { month: 'Out', name: 'Colaboradoras', value: 80.00, detail: '1 pagamento identificado' },
+    { month: 'Out', name: 'Eventos', value: 164.33, detail: '5 lançamentos' },
+    { month: 'Out', name: 'Painel ExPay', value: 34.00, detail: '3 lançamentos' },
+    { month: 'Out', name: 'Cartão Asaas — ferramentas', value: 91.67, detail: '4 compras; extrato sem nome da loja' },
+    { month: 'Nov', name: 'Ebanx', value: 103.40, detail: '1 lançamento' },
+    { month: 'Nov', name: 'Painel ExPay', value: 22.00, detail: '2 lançamentos' },
+    { month: 'Nov', name: 'Colaboradora', value: 80.00, detail: '1 pagamento' },
+    { month: 'Nov', name: 'Nova Tech', value: 30.00, detail: '1 lançamento' },
+    { month: 'Dez', name: 'Anúncios Facebook', value: 35.00, detail: '1 lançamento até 06/12' }
+  ],
+  december: { revenue: 660, operatingExpenses: 35.00, operatingResult: 625.00, tax: 16.67, investmentTransfer: 316.63, proLabore: 333.30, currentBalance: 231.02 }
+};
+
+const divaFinanceSnapshot2026 = {
+  sales: { paidStudents: 3, nominalRevenue: 143.70, pixReceived: 95.80, cardConfirmed: 49.88, asaasProcessed: 145.68, difference: 1.98, currentPrice: 58.90 },
+  ads: [
+    { month: 'Jul', spend: 32.30, sales: 0, revenue: 0 },
+    { month: 'Out', spend: 226.09, sales: 1, revenue: 47.90 },
+    { month: 'Nov', spend: 258.26, sales: 2, revenue: 95.80 },
+    { month: 'Dez', spend: 22.83, sales: 0, revenue: 0 }
+  ]
 };
 
 function renderFinanceDashboard() {
+  const isDiva = state.activeBusiness === 'diva';
+  $('#financeOfficeDashboard').hidden = isDiva;
+  $('#financeDivaDashboard').hidden = !isDiva;
+  if (isDiva) {
+    const { sales, ads } = divaFinanceSnapshot2026;
+    $('#divaCourseRevenue').textContent = money(sales.nominalRevenue);
+    $('#divaAsaasGross').textContent = money(sales.asaasProcessed);
+    $('#divaPaymentDifference').textContent = money(sales.difference);
+    $('#divaAdSpend').textContent = money(ads.reduce((sum, item) => sum + item.spend, 0));
+    $('#divaCurrentPrice').textContent = money(sales.currentPrice);
+    const maxSpend = Math.max(...ads.map(item => item.spend));
+    $('#divaAdsChart').innerHTML = ads.map(item => {
+      const width = item.spend ? Math.max(3, item.spend / maxSpend * 100) : 0;
+      return `<div class="finance-bar-row ${item.month === 'Dez' ? 'is-current' : ''}" aria-label="${item.month}: ${money(item.spend)} investidos"><span class="finance-month">${item.month}</span><div class="finance-bar-track"><i style="width:${width}%"></i></div><strong>${money(item.spend)}</strong></div>`;
+    }).join('');
+    $('#divaAdsTableBody').innerHTML = ads.map(item => {
+      const roas = item.spend ? `${(item.revenue / item.spend).toFixed(2).replace('.', ',')}x` : '—';
+      return `<tr><th scope="row">${item.month}/2026</th><td>${money(item.spend)}</td><td>${item.sales}</td><td>${money(item.revenue)}</td><td>${roas}</td></tr>`;
+    }).join('');
+    return;
+  }
   const data = financeSnapshot2026;
   const d = data.december;
   const months = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
   $('#financeRevenue').textContent = money(d.revenue);
   $('#financeExpenses').textContent = money(d.operatingExpenses);
   $('#financeResult').textContent = money(d.operatingResult);
+  $('#financeProLabore').textContent = money(d.proLabore);
   $('#financeSetAside').textContent = money(d.tax + d.investmentTransfer);
   $('#financeSetAsideDetail').textContent = `${money(d.tax)} em impostos · ${money(d.investmentTransfer)} transferidos para investimento`;
   $('#financeCashBalance').textContent = money(d.currentBalance);
@@ -263,14 +308,16 @@ function renderFinanceDashboard() {
     return `<div class="finance-bar-row ${known ? '' : 'is-empty'} ${index === 11 ? 'is-current' : ''}" aria-label="${months[index]}: ${label}"><span class="finance-month">${months[index]}</span><div class="finance-bar-track"><i style="width:${width}%"></i></div><strong>${known ? money(value) : '—'}</strong></div>`;
   }).join('');
 
-  const dOutflowTotal = d.operatingExpenses + d.tax + d.investmentTransfer;
+  const dOutflowTotal = d.operatingExpenses + d.tax + d.investmentTransfer + d.proLabore;
   const m = dOutflowTotal || 1;
   const parts = [
     { label: 'Despesas operacionais', value: d.operatingExpenses, color: 'expense' },
     { label: 'Impostos separados', value: d.tax, color: 'tax' },
-    { label: 'Transferido para investimento', value: d.investmentTransfer, color: 'invest' }
+    { label: 'Investimento · Mercado Pago', value: d.investmentTransfer, color: 'invest' },
+    { label: 'Pró-labore · Nubank', value: d.proLabore, color: 'prolabore' }
   ];
-  $('#financeDonut').style.background = `conic-gradient(var(--danger) 0 ${d.operatingExpenses / m * 100}%, var(--gold) ${d.operatingExpenses / m * 100}% ${(d.operatingExpenses + d.tax) / m * 100}%, var(--accent) ${(d.operatingExpenses + d.tax) / m * 100}% 100%)`;
+  const p1 = d.operatingExpenses / m * 100, p2 = (d.operatingExpenses + d.tax) / m * 100, p3 = (d.operatingExpenses + d.tax + d.investmentTransfer) / m * 100;
+  $('#financeDonut').style.background = `conic-gradient(var(--danger) 0 ${p1}%, var(--gold) ${p1}% ${p2}%, var(--accent) ${p2}% ${p3}%, var(--cyan) ${p3}% 100%)`;
   $('#financeBreakdown').innerHTML = parts.map(part => `<div><i class="${part.color}"></i><span>${part.label}</span><strong>${money(part.value)}</strong></div>`).join('');
 
   $('#financeTableBody').innerHTML = data.monthlyRevenue.map((revenue, index) => {
@@ -280,8 +327,9 @@ function renderFinanceDashboard() {
     const expenses = breakdown?.operatingExpenses;
     const result = expenses == null ? null : revenue - expenses;
     const status = current ? 'Parcial · até 06/12' : index >= 9 ? 'Asaas conciliado' : reconciled ? 'Planilha' : 'Pendente';
-    return `<tr class="${current ? 'current-month' : ''}"><th scope="row">${months[index]}${current ? ' · atual' : ''}</th><td>${reconciled ? money(revenue) : '—'}</td><td>${expenses == null ? '—' : money(expenses)}</td><td>${breakdown ? money(breakdown.tax) : '—'}</td><td>${breakdown ? money(breakdown.investmentTransfer + breakdown.proLabore) : '—'}</td><td class="${result !== null && result < 0 ? 'negative' : ''}">${result === null ? '—' : money(result)}</td><td><span class="finance-status ${current ? 'partial' : index >= 9 ? 'confirmed' : reconciled ? 'confirmed' : 'pending'}">${status}</span></td></tr>`;
+    return `<tr class="${current ? 'current-month' : ''}"><th scope="row">${months[index]}${current ? ' · atual' : ''}</th><td>${reconciled ? money(revenue) : '—'}</td><td>${expenses == null ? '—' : money(expenses)}</td><td>${breakdown ? money(breakdown.tax) : '—'}</td><td>${breakdown ? money(breakdown.investmentTransfer) : '—'}</td><td>${breakdown ? money(breakdown.proLabore) : '—'}</td><td class="${result !== null && result < 0 ? 'negative' : ''}">${result === null ? '—' : money(result)}</td><td><span class="finance-status ${current ? 'partial' : index >= 9 ? 'confirmed' : reconciled ? 'confirmed' : 'pending'}">${status}</span></td></tr>`;
   }).join('');
+  $('#financeExpenseDetailBody').innerHTML = data.expenseDetails.map(item => `<tr><th scope="row">${item.month}/2026</th><td>${item.name}</td><td>${money(item.value)}</td><td>${item.detail}</td></tr>`).join('');
 }
 
 function renderStructure() {
