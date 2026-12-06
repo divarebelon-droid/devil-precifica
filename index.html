@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="allocation-styles.css">
-  <link rel="stylesheet" href="finance-dashboard.css?v=20261206-5">
+  <link rel="stylesheet" href="finance-dashboard.css?v=20261206-6">
 </head>
 <body>
   <main id="cloudApp">
@@ -35,7 +35,7 @@
       <div class="cloud-mark">D</div>
       <h1>DEVIL Precifica</h1>
       <p>Seu sistema privado de precificação, carteira e separação financeira, sincronizado entre seus aparelhos.</p>
-      <div id="g_id_onload" data-client_id="418679513067-ag4f55qi3majrmlbo5a5p9l7b65jqj9f.apps.googleusercontent.com" data-callback="handleCredentialResponse" data-auto_prompt="false"></div>
+      <div id="g_id_onload" data-client_id="418679513067-ag4f55qi3majrmlbo5a5p9l7b65jqj9f.apps.googleusercontent.com" data-callback="handleCredentialResponse" data-auto_prompt="false" data-use_fedcm_for_button="true"></div>
       <div id="googleLogin" class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline" data-text="continue_with" data-size="large" data-logo_alignment="left"></div>
       <div id="loginError" role="alert"></div>
       <small>Acesso exclusivo da conta Diva Rebel.</small>
@@ -389,7 +389,7 @@
   <div class="toast" id="toast" role="status"></div>
   <iframe id="cloudTransport" name="cloudTransport" hidden title="Sincronização segura"></iframe>
   <script>window.addEventListener('error',function(e){var el=document.getElementById('loginError');if(el)el.textContent='Falha ao iniciar: '+e.message;});</script>
-  <script src="app.js?v=20261206-5" onload="window.APP_LOADED=true" onerror="document.getElementById('loginError').textContent='Falha ao baixar o sistema.'"></script>
+  <script src="app.js?v=20261206-6" onload="window.APP_LOADED=true" onerror="document.getElementById('loginError').textContent='Falha ao baixar o sistema.'"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </body>
 </html>
