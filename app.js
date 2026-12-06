@@ -232,6 +232,58 @@ function renderDashboard() {
   else decision.innerHTML = `<span class="status-pill good">Estrutura saudável</span><h4>Sua carteira deixa ${pct(m.portfolioMargin)} de margem estimada e ainda possui ${Math.max(0,m.deliveryHours-m.clientHours).toFixed(1)}h livres.</h4><button class="text-btn" data-go="ofertas">Simular crescimento →</button>`;
 }
 
+const financeSnapshot2026 = {
+  updatedAt: '06/12/2026',
+  monthlyRevenue: [530, 320, 380, 400, 2953.11, 1220, 1770, 3263, 3155.20, 3341.89, 2607.94, 660],
+  monthlyBreakdown: [
+    null, null, null, null, null, null, null, null, null,
+    { operatingExpenses: 818.72, tax: 175.55, investmentTransfer: 994.77, proLabore: 1256.32, personal: 30, aporte: 39 },
+    { operatingExpenses: 833.70, tax: 109.25, investmentTransfer: 619.10, proLabore: 708.70, personal: 30, aporte: 0 },
+    { operatingExpenses: 368.30, tax: 50, investmentTransfer: 283.30, proLabore: 0, personal: 0, aporte: 0 }
+  ],
+  december: { revenue: 660, operatingExpenses: 368.30, operatingResult: 291.70, tax: 50, investmentTransfer: 283.30, currentBalance: 231.02 }
+};
+
+function renderFinanceDashboard() {
+  const data = financeSnapshot2026;
+  const d = data.december;
+  const months = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  $('#financeRevenue').textContent = money(d.revenue);
+  $('#financeExpenses').textContent = money(d.operatingExpenses);
+  $('#financeResult').textContent = money(d.operatingResult);
+  $('#financeSetAside').textContent = money(d.tax + d.investmentTransfer);
+  $('#financeSetAsideDetail').textContent = `${money(d.tax)} em impostos · ${money(d.investmentTransfer)} transferidos para investimento`;
+  $('#financeCashBalance').textContent = money(d.currentBalance);
+
+  const maxRevenue = Math.max(...data.monthlyRevenue.filter(Number.isFinite));
+  $('#financeChart').innerHTML = data.monthlyRevenue.map((value, index) => {
+    const known = Number.isFinite(value);
+    const width = known ? Math.max(3, value / maxRevenue * 100) : 0;
+    const label = known ? money(value) : 'Sem dado conciliado';
+    return `<div class="finance-bar-row ${known ? '' : 'is-empty'} ${index === 11 ? 'is-current' : ''}" aria-label="${months[index]}: ${label}"><span class="finance-month">${months[index]}</span><div class="finance-bar-track"><i style="width:${width}%"></i></div><strong>${known ? money(value) : '—'}</strong></div>`;
+  }).join('');
+
+  const dOutflowTotal = d.operatingExpenses + d.tax + d.investmentTransfer;
+  const m = dOutflowTotal || 1;
+  const parts = [
+    { label: 'Despesas operacionais', value: d.operatingExpenses, color: 'expense' },
+    { label: 'Impostos separados', value: d.tax, color: 'tax' },
+    { label: 'Transferido para investimento', value: d.investmentTransfer, color: 'invest' }
+  ];
+  $('#financeDonut').style.background = `conic-gradient(var(--danger) 0 ${d.operatingExpenses / m * 100}%, var(--gold) ${d.operatingExpenses / m * 100}% ${(d.operatingExpenses + d.tax) / m * 100}%, var(--accent) ${(d.operatingExpenses + d.tax) / m * 100}% 100%)`;
+  $('#financeBreakdown').innerHTML = parts.map(part => `<div><i class="${part.color}"></i><span>${part.label}</span><strong>${money(part.value)}</strong></div>`).join('');
+
+  $('#financeTableBody').innerHTML = data.monthlyRevenue.map((revenue, index) => {
+    const current = index === 11;
+    const reconciled = Number.isFinite(revenue);
+    const breakdown = data.monthlyBreakdown[index];
+    const expenses = breakdown?.operatingExpenses;
+    const result = expenses == null ? null : revenue - expenses;
+    const status = current ? 'Parcial · até 06/12' : index >= 9 ? 'Asaas conciliado' : reconciled ? 'Planilha' : 'Pendente';
+    return `<tr class="${current ? 'current-month' : ''}"><th scope="row">${months[index]}${current ? ' · atual' : ''}</th><td>${reconciled ? money(revenue) : '—'}</td><td>${expenses == null ? '—' : money(expenses)}</td><td>${breakdown ? money(breakdown.tax) : '—'}</td><td>${breakdown ? money(breakdown.investmentTransfer + breakdown.proLabore) : '—'}</td><td class="${result !== null && result < 0 ? 'negative' : ''}">${result === null ? '—' : money(result)}</td><td><span class="finance-status ${current ? 'partial' : index >= 9 ? 'confirmed' : reconciled ? 'confirmed' : 'pending'}">${status}</span></td></tr>`;
+  }).join('');
+}
+
 function renderStructure() {
   const c = profile().config, m = calculate();
   $('#structuralCost').textContent = wholeMoney(m.fixed);
@@ -305,7 +357,7 @@ function renderReceipts() {
   renderDashboard();
 }
 
-function renderAll() { renderStructure(); renderTime(); renderOffers(); renderClients(); renderReceipts(); renderDashboard(); }
+function renderAll() { renderStructure(); renderTime(); renderOffers(); renderClients(); renderReceipts(); renderDashboard(); renderFinanceDashboard(); }
 
 function openOfferModal(id = '') {
   const form = $('#offerForm'); form.reset();

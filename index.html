@@ -27,6 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="allocation-styles.css">
+  <link rel="stylesheet" href="finance-dashboard.css?v=20261206-1">
 </head>
 <body>
   <main id="cloudApp">
@@ -54,6 +55,7 @@
 
       <nav class="nav" aria-label="Navegação principal">
         <button class="nav-item active" data-view="dashboard"><span>⌂</span>Visão geral</button>
+        <button class="nav-item" data-view="financeiro"><span>▤</span>Saúde financeira</button>
         <button class="nav-item" data-view="estrutura"><span>◇</span>Estrutura</button>
         <button class="nav-item" data-view="tempo"><span>◷</span>Tempo e capacidade</button>
         <button class="nav-item" data-view="ofertas"><span>▦</span>Ofertas</button>
@@ -125,6 +127,37 @@
             <div><span>Horas consumidas</span><strong id="summaryClientHours">0h</strong></div>
             <div><span>Capacidade livre</span><strong id="summaryFreeCapacity">0h</strong></div>
           </div>
+        </article>
+      </section>
+
+      <section class="view" id="view-financeiro">
+        <div class="section-intro finance-intro">
+          <div><p class="kicker">PAINEL FINANCEIRO &#183; OFICINA</p><h2>O que entrou e saiu da empresa.</h2></div>
+          <p>Oficina &#183; receitas de jan&ndash;set pela planilha e out&ndash;dez pelo Asaas. Dezembro parcial at&eacute; 06/12/2026.</p>
+        </div>
+        <div class="finance-source-note" role="note"><span>i</span><p>Este painel mostra somente a Oficina. Receitas de janeiro a setembro v&ecirc;m da planilha; outubro, novembro e dezembro foram conferidos no Asaas. A tabela separa despesas operacionais, impostos, investimento e pr&oacute;-labore. Gastos pessoais e aportes n&atilde;o s&atilde;o somados ao faturamento empresarial.</p></div>
+        <div class="metric-grid finance-metrics">
+          <article class="metric-card primary"><span>Receitas recebidas &#183; dez at&eacute; agora</span><strong id="financeRevenue">R$ 0,00</strong><small>Conferido no controle de caixa</small></article>
+          <article class="metric-card"><span>Despesas operacionais &#183; dez</span><strong id="financeExpenses">R$ 0,00</strong><small>Sem imposto nem transfer&ecirc;ncia para investimento</small></article>
+          <article class="metric-card"><span>Resultado operacional &#183; dez</span><strong id="financeResult">R$ 0,00</strong><small>Receita menos despesas operacionais</small></article>
+          <article class="metric-card"><span>Separado no m&ecirc;s</span><strong id="financeSetAside">R$ 0,00</strong><small id="financeSetAsideDetail">Impostos e investimentos</small></article>
+        </div>
+        <div class="finance-grid">
+          <article class="panel finance-chart-panel">
+            <div class="panel-title"><div><span class="section-num">01</span><h3>Receita registrada por m&ecirc;s</h3></div><span class="finance-period">2026</span></div>
+            <div id="financeChart" class="finance-chart" role="img" aria-label="Gr&aacute;fico de receitas mensais registradas em 2026"></div>
+            <div class="finance-legend"><span><i></i>Receita registrada</span><span class="finance-legend-empty">Sem concilia&ccedil;&atilde;o</span></div>
+          </article>
+          <article class="panel finance-cash-panel">
+            <div class="panel-title"><div><span class="section-num">02</span><h3>Distribui&ccedil;&atilde;o de dezembro</h3></div></div>
+            <div class="finance-donut" id="financeDonut"><div><strong id="financeCashBalance">R$ 0,00</strong><small>saldo atual informado</small></div></div>
+            <div class="finance-breakdown" id="financeBreakdown"></div>
+            <p class="small-note">Saldo consultado no Asaas em 06/12/2026. Pode incluir movimenta&ccedil;&otilde;es fora do per&iacute;odo do relat&oacute;rio.</p>
+          </article>
+        </div>
+        <article class="panel finance-table-panel">
+          <div class="panel-title"><div><span class="section-num">03</span><h3>Resumo mensal</h3></div><span class="finance-updated">06 dez 2026</span></div>
+          <div class="finance-table-wrap"><table class="finance-table"><thead><tr><th>M&ecirc;s</th><th>Receitas</th><th>Despesas operacionais</th><th>Impostos</th><th>Investimento + pr&oacute;-labore</th><th>Resultado operacional</th><th>Fonte</th></tr></thead><tbody id="financeTableBody"></tbody></table></div>
         </article>
       </section>
 
@@ -293,7 +326,7 @@
   <div class="toast" id="toast" role="status"></div>
   <iframe id="cloudTransport" name="cloudTransport" hidden title="Sincronização segura"></iframe>
   <script>window.addEventListener('error',function(e){var el=document.getElementById('loginError');if(el)el.textContent='Falha ao iniciar: '+e.message;});</script>
-  <script src="app.js?v=20261102-1" onload="window.APP_LOADED=true" onerror="document.getElementById('loginError').textContent='Falha ao baixar o sistema.'"></script>
+  <script src="app.js?v=20261206-1" onload="window.APP_LOADED=true" onerror="document.getElementById('loginError').textContent='Falha ao baixar o sistema.'"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </body>
 </html>
