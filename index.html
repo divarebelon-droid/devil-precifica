@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261206-8">
   <link rel="stylesheet" href="allocation-styles.css">
   <link rel="stylesheet" href="finance-dashboard.css?v=20261206-5">
 </head>
@@ -136,15 +136,16 @@
         <div class="finance-period-control"><label for="officeFinancePeriod">Período</label><select id="officeFinancePeriod" class="finance-period-select"><option value="2026">Ano de 2026</option></select><span>Valores conforme a conciliação disponível.</span></div>
         <div class="section-intro finance-intro">
           <div><p class="kicker">PAINEL FINANCEIRO &#183; OFICINA</p><h2>O que entrou e saiu da empresa.</h2></div>
-          <p>Oficina &#183; receitas de jan&ndash;set pela planilha e out&ndash;dez pelo Asaas. Dezembro parcial at&eacute; 06/12/2026.</p>
+          <p>Oficina &#183; julho, agosto, setembro e dezembro reclassificados com base no extrato Asaas. Dezembro parcial at&eacute; 06/12/2026.</p>
         </div>
-        <div class="finance-source-note" role="note"><span>i</span><p>Este painel mostra somente a Oficina. Receitas de janeiro a setembro v&ecirc;m da planilha; outubro, novembro e dezembro foram conferidos no Asaas. O resumo separa despesas operacionais, reserva fiscal de 5% sobre transfer&ecirc;ncias ao Mercado Pago, investimento de 95% e pr&oacute;-labore. Desde dezembro, o pr&oacute;-labore identificado segue para o Nubank; as transfer&ecirc;ncias hist&oacute;ricas ao Santander ficam nos meses anteriores. Gastos pessoais e aportes n&atilde;o entram no resultado operacional.</p></div>
+        <div class="finance-source-note" role="note"><span>i</span><p>Este painel mostra somente a Oficina. Julho, agosto, setembro e dezembro foram conciliados pelo extrato Asaas: retiradas ao Santander aparecem como distribuição de lucro; Mercado Pago como reserva fiscal/investimento; Nubank como pró-labore; valores pessoais e itens sem finalidade confirmada ficam separados. O Pix de R$ 2.000 de Antônio Bastos de Castro foi presente familiar e não é receita da empresa. A planilha histórica ainda difere do extrato nas saídas de julho (+R$ 157,30 na planilha), agosto (+R$ 175,95 no Asaas) e setembro (+R$ 408,48 no Asaas); essas diferenças não foram tratadas como despesas confirmadas. Os demais meses mantêm os registros anteriores e não entram nesta reclassificação.</p></div>
         <div class="metric-grid finance-metrics">
           <article class="metric-card primary"><span>Receitas recebidas &#183; dez at&eacute; agora</span><strong id="financeRevenue">R$ 0,00</strong><small>Conferido no controle de caixa</small></article>
           <article class="metric-card"><span>Despesas operacionais &#183; dez</span><strong id="financeExpenses">R$ 0,00</strong><small>Sem imposto nem transfer&ecirc;ncia para investimento</small></article>
           <article class="metric-card"><span>Resultado operacional &#183; dez</span><strong id="financeResult">R$ 0,00</strong><small>Receita menos despesas operacionais</small></article>
           <article class="metric-card"><span>Pr&oacute;-labore &#183; dez</span><strong id="financeProLabore">R$ 0,00</strong><small>Transferido para sua conta Nubank</small></article>
           <article class="metric-card"><span>Separado no m&ecirc;s</span><strong id="financeSetAside">R$ 0,00</strong><small id="financeSetAsideDetail">Impostos e investimentos</small></article>
+          <article class="metric-card"><span>Sem identifica&ccedil;&atilde;o</span><strong id="financeUnidentified">R$ 0,00</strong><small>Separado; fora das despesas confirmadas</small></article>
         </div>
         <div class="finance-grid">
           <article class="panel finance-chart-panel">
@@ -161,10 +162,11 @@
         </div>
         <article class="panel finance-table-panel">
           <div class="panel-title"><div><span class="section-num">03</span><h3>Resumo mensal</h3></div><span class="finance-updated">06 dez 2026</span></div>
-          <div class="finance-table-wrap"><table class="finance-table"><thead><tr><th>M&ecirc;s</th><th>Receitas</th><th>Despesas operacionais</th><th>Reserva fiscal</th><th>Investimento</th><th>Pr&oacute;-labore</th><th>Resultado operacional</th><th>Fonte</th></tr></thead><tbody id="financeTableBody"></tbody></table></div>
+          <div class="finance-table-wrap"><table class="finance-table"><thead><tr><th>M&ecirc;s</th><th>Receitas</th><th>Despesas operacionais confirmadas</th><th>N&atilde;o identificadas</th><th>Reserva fiscal</th><th>Investimento</th><th>Pr&oacute;-labore</th><th>Resultado operacional*</th><th>Fonte</th></tr></thead><tbody id="financeTableBody"></tbody></table></div>
+          <p class="small-note">* Resultado operacional antes dos itens sem identificação. Julho, agosto, setembro e dezembro foram reclassificados pelo extrato Asaas; demais meses conservam o registro histórico.</p>
         </article>
         <article class="panel finance-table-panel finance-expense-detail-panel">
-          <div class="panel-title"><div><span class="section-num">04</span><h3>Despesas por tipo e fornecedor</h3></div><span class="finance-updated">Out&ndash;dez 2026</span></div>
+          <div class="panel-title"><div><span class="section-num">04</span><h3>Movimentos conciliados por tipo</h3></div><span class="finance-updated">Jul&ndash;dez 2026</span></div>
           <div class="finance-table-wrap"><table class="finance-table finance-detail-table"><thead><tr><th>Per&iacute;odo</th><th>Despesa</th><th>Valor</th><th>Detalhe</th></tr></thead><tbody id="financeExpenseDetailBody"></tbody></table></div>
           <p class="small-note">Cargas para o cart&atilde;o Asaas s&atilde;o transfer&ecirc;ncias internas; s&oacute; as compras efetivas no cart&atilde;o entram como despesa. O extrato pode identificar a compra como transa&ccedil;&atilde;o do cart&atilde;o, sem informar a loja.</p>
         </article>
