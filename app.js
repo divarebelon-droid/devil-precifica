@@ -85,6 +85,17 @@ function cloudRequest(action, data = '') {
   return requestId;
 }
 
+window.initGoogleLogin = function() {
+  if (!window.google?.accounts?.id || window.__gsiInitialized) return;
+  window.__gsiInitialized = true;
+  window.google.accounts.id.initialize({
+    client_id: '418679513067-ag4f55qi3majrmlbo5a5p9l7b65jqj9f.apps.googleusercontent.com',
+    callback: window.handleCredentialResponse,
+    use_fedcm_for_button: true
+  });
+  window.google.accounts.id.renderButton(document.getElementById('googleLogin'), { type: 'standard', shape: 'rectangular', theme: 'outline', text: 'continue_with', size: 'large', logo_alignment: 'left' });
+};
+
 window.handleCredentialResponse = function(response) {
   window.APP_STAGE = 'login-pronto';
   googleCredential = response && response.credential || '';
