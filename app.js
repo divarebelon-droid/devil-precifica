@@ -101,7 +101,8 @@ window.addEventListener('message', event => {
   const transport = $('#cloudTransport');
   const fromTransport = event.source === transport?.contentWindow;
   const trustedOrigin = String(event.origin).endsWith('.googleusercontent.com') || event.origin === 'https://script.google.com';
-  if (!fromTransport && !trustedOrigin) return;
+  const opaqueOrigin = event.origin === 'null';
+  if (!fromTransport && !trustedOrigin && !opaqueOrigin) return;
   if (result.action && result.action !== pendingAction) return;
   pendingCloudRequests.delete(result.requestId);
   if (!result.ok) {
