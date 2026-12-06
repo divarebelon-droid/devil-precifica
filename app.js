@@ -255,21 +255,37 @@ function renderDashboard() {
 const financeSnapshot2026 = {
   updatedAt: '06/12/2026',
   monthlyRevenue: [530, 320, 380, 400, 2953.11, 1220, 1770, 3263, 3155.20, 3341.89, 2607.94, 660],
-  monthlyExpenses: [80, 120, 191.56, 90, 676.18, 420, 2063.68, 2507.30, 3894.32, 3275.36, 2300.75, 971.10],
-  monthlyNetResult: [450, 200, 188.44, 310, 2276.93, 800, -293.68, 755.70, -739.12, 66.53, 307.19, -311.10],
+  monthlyExpenses: [null, null, null, null, null, null, 82.70, 85.95, 325.60, null, null, 143.48],
+  monthlyUnidentifiedExpenses: [null, null, null, null, null, null, 58.52, 220.19, 51.65, null, null, 161.02],
+  monthlyNetResult: [null, null, null, null, null, null, 1687.30, 3177.05, 2829.60, null, null, 516.52],
   monthlyBreakdown: [
-    null, null, null, null, null, null, null, null, null,
-    { operatingExpenses: 818.72, tax: 175.55, investmentTransfer: 994.77, proLabore: 1256.32, personal: 30, totalExpenses: 3275.36 },
-    { operatingExpenses: 833.70, tax: 109.25, investmentTransfer: 619.10, proLabore: 708.70, personal: 30, totalExpenses: 2300.75 },
-    { operatingExpenses: 304.50, tax: 16.67, investmentTransfer: 316.63, proLabore: 333.30, personal: 0, totalExpenses: 971.10 }
+    null, null, null, null, null, null,
+    { operatingExpenses: 82.70, unidentified: 58.52, tax: 151.90, investmentTransfer: 737.20, profitDistribution: 229, proLabore: 87.06, personal: 560, totalExpenses: 82.70 },
+    { operatingExpenses: 85.95, unidentified: 220.19, tax: 31.72, investmentTransfer: 602.75, profitDistribution: 1101.41, proLabore: 86.36, personal: 554.87, totalExpenses: 85.95 },
+    { operatingExpenses: 325.60, unidentified: 51.65, tax: 59.25, investmentTransfer: 1125.70, profitDistribution: 2667.25, proLabore: 0, personal: 115, totalExpenses: 325.60 },
+    null, null,
+    { operatingExpenses: 143.48, unidentified: 161.02, tax: 16.67, investmentTransfer: 316.63, proLabore: 333.30, personal: 0, totalExpenses: 143.48 }
   ],
   expenseDetails: [
-    { month: 'Dez', name: 'Anuncios Facebook - Oficina', value: 35.00, detail: 'Conta de anuncios da Oficina - ate 06/12' },
-    { month: 'Dez', name: 'ChatGPT (EBANX) - Oficina', value: 103.40, detail: 'Assinatura do ChatGPT paga via EBANX' },
-    { month: 'Dez', name: 'Faturas do cartao Asaas', value: 161.02, detail: '2 pagamentos; a API nao discrimina as lojas' },
-    { month: 'Dez', name: 'Taxas Asaas', value: 5.08, detail: 'SMS, pagamento e notificacao' }
+    { month: 'Jul', name: 'Facebook Ads — Oficina', value: 10.00, detail: 'Débito confirmado no Asaas' },
+    { month: 'Jul', name: 'Taxas Asaas', value: 12.70, detail: 'Tarifas de SMS, pagamento e notificação' },
+    { month: 'Jul', name: 'Karina — colaboradora', value: 60.00, detail: 'Transferência identificada como pagamento de colaboradora' },
+    { month: 'Jul', name: 'Não identificadas: EXPAY + Uber', value: 58.52, detail: 'EXPAY R$32,00 e Uber R$26,52; finalidade empresarial não confirmada' },
+    { month: 'Ago', name: 'Taxas Asaas', value: 25.95, detail: 'Tarifas de SMS, pagamento e notificação' },
+    { month: 'Ago', name: 'Karina — colaboradora', value: 60.00, detail: 'Transferência identificada como pagamento de colaboradora' },
+    { month: 'Ago', name: 'Não identificadas: EXPAY, Aline, Nomad e Uber', value: 220.19, detail: 'Finalidade empresarial não confirmada; detalhamento no consolidado' },
+    { month: 'Set', name: 'ChatGPT (EBANX) — Oficina', value: 103.40, detail: 'Assinatura confirmada pela Diva' },
+    { month: 'Set', name: 'Fernanda — colaboradora', value: 115.00, detail: 'Pagamento identificado' },
+    { month: 'Set', name: 'Scalefy Checkout', value: 11.22, detail: 'Serviço de checkout' },
+    { month: 'Set', name: 'Taxas Asaas', value: 35.98, detail: 'Tarifas de SMS, pagamento e notificação' },
+    { month: 'Set', name: 'Karina — colaboradora', value: 60.00, detail: 'Transferência identificada como pagamento de colaboradora' },
+    { month: 'Set', name: 'Não identificadas: EXPAY + compra no cartão', value: 51.65, detail: 'EXPAY R$10,00 e compra no cartão R$41,65 sem estabelecimento identificado' },
+    { month: 'Dez', name: 'Facebook Ads — Oficina', value: 35.00, detail: 'Conta de anúncios da Oficina — até 06/12' },
+    { month: 'Dez', name: 'ChatGPT (EBANX) — Oficina', value: 103.40, detail: 'Assinatura do ChatGPT paga via EBANX' },
+    { month: 'Dez', name: 'Taxas Asaas', value: 5.08, detail: 'SMS, pagamento e notificação' },
+    { month: 'Dez', name: 'Não identificadas: faturas cartão Asaas', value: 161.02, detail: 'Dois pagamentos de fatura; API não discrimina lojas ou itens' }
   ],
-  december: { revenue: 660, operatingExpenses: 304.50, operatingResult: 355.50, tax: 16.67, investmentTransfer: 316.63, proLabore: 333.30, currentBalance: 231.02 }
+  december: { revenue: 660, operatingExpenses: 143.48, unidentified: 161.02, operatingResult: 516.52, tax: 16.67, investmentTransfer: 316.63, proLabore: 333.30, currentBalance: 231.02 }
 };
 
 const divaFinanceSnapshot2026 = {
@@ -399,25 +415,33 @@ function renderFinanceDashboard() {
     if (salesNote) salesNote.textContent = `${onlyMonth ? monthlySales : sales.paidStudents} vendas identificadas${onlyMonth ? ' neste mês' : ' no histórico'}`;
     return;
   }
-  const data = liveFinance.oficina || financeSnapshot2026, selectedBreakdown = data.monthlyBreakdown[monthIndex];
-  const selectedRevenue = onlyMonth ? data.monthlyRevenue[monthIndex] : data.monthlyRevenue.reduce((sum, value) => sum + (Number(value) || 0), 0);
-  const knownExpenses = indices.reduce((sum, index) => sum + (data.monthlyExpenses[index] || 0), 0);
-  const totalTax = indices.reduce((sum, index) => sum + (data.monthlyBreakdown[index]?.tax || 0), 0);
-  const totalInvestment = indices.reduce((sum, index) => sum + (data.monthlyBreakdown[index]?.investmentTransfer || 0), 0);
-  const totalProlabore = indices.reduce((sum, index) => sum + (data.monthlyBreakdown[index]?.proLabore || 0), 0);
+  const liveOffice = liveFinance.oficina || {};
+  const data = { ...liveOffice, ...financeSnapshot2026, monthlyRevenue: liveOffice.monthlyRevenue || financeSnapshot2026.monthlyRevenue };
+  const selectedBreakdown = data.monthlyBreakdown[monthIndex];
+  const auditedMonths = [6, 7, 8, 11];
+  const aggregateIndices = onlyMonth ? indices : auditedMonths;
+  const selectedReconciled = onlyMonth && auditedMonths.includes(monthIndex);
+  const selectedRevenue = onlyMonth ? data.monthlyRevenue[monthIndex] : aggregateIndices.reduce((sum, index) => sum + (Number(data.monthlyRevenue[index]) || 0), 0);
+  const knownExpenses = aggregateIndices.reduce((sum, index) => sum + (data.monthlyExpenses[index] || 0), 0);
+  const totalTax = aggregateIndices.reduce((sum, index) => sum + (data.monthlyBreakdown[index]?.tax || 0), 0);
+  const totalInvestment = aggregateIndices.reduce((sum, index) => sum + (data.monthlyBreakdown[index]?.investmentTransfer || 0), 0);
+  const totalProlabore = aggregateIndices.reduce((sum, index) => sum + (data.monthlyBreakdown[index]?.proLabore || 0), 0);
+  const totalProfitDistribution = aggregateIndices.reduce((sum, index) => sum + (data.monthlyBreakdown[index]?.profitDistribution || 0), 0);
+  const totalUnidentified = aggregateIndices.reduce((sum, index) => sum + (data.monthlyUnidentifiedExpenses[index] || 0), 0);
   $('#financeRevenue').textContent = Number.isFinite(selectedRevenue) ? money(selectedRevenue) : '—';
-  $('#financeExpenses').textContent = onlyMonth ? money(data.monthlyExpenses[monthIndex]) : money(knownExpenses);
-  $('#financeResult').textContent = money(onlyMonth ? data.monthlyNetResult[monthIndex] : indices.reduce((sum,index)=>sum+data.monthlyNetResult[index],0));
+  $('#financeExpenses').textContent = onlyMonth ? (selectedReconciled ? money(data.monthlyExpenses[monthIndex]) : '—') : money(knownExpenses);
+  $('#financeResult').textContent = onlyMonth ? (selectedReconciled ? money(data.monthlyNetResult[monthIndex]) : '—') : money(aggregateIndices.reduce((sum,index)=>sum+(data.monthlyNetResult[index]||0),0));
   const officeMetricLabels=$$('#financeOfficeDashboard .finance-metrics .metric-card > span');
-  if(officeMetricLabels.length>=5){const suffix=onlyMonth?` · ${financeMonthsPt[monthIndex]}`:' · ano';officeMetricLabels[0].textContent=`Receitas${suffix}`;officeMetricLabels[1].textContent=`Despesas totais${suffix}`;officeMetricLabels[2].textContent=`Resultado líquido${suffix}`;officeMetricLabels[3].textContent=`Pró-labore detalhado${suffix}`;officeMetricLabels[4].textContent=`Impostos + investimento${suffix}`;}
+  if(officeMetricLabels.length>=6){const suffix=onlyMonth?` · ${financeMonthsPt[monthIndex]}`:' · meses conciliados';officeMetricLabels[0].textContent=`Receitas${suffix}`;officeMetricLabels[1].textContent=`Despesas confirmadas${suffix}`;officeMetricLabels[2].textContent=`Resultado antes de não identificadas${suffix}`;officeMetricLabels[3].textContent=`Pró-labore${suffix}`;officeMetricLabels[4].textContent=`Impostos + investimento${suffix}`;officeMetricLabels[5].textContent=`Não identificadas${suffix}`;}
   $('#financeOfficeDashboard .finance-intro > p').textContent=onlyMonth?`Oficina · ${financeMonthsPt[monthIndex]} de 2026. Valores do consolidado financeiro.`:'Oficina · histórico mensal de janeiro a dezembro de 2026.';
-  $('#financeOfficeDashboard .finance-cash-panel .panel-title h3').textContent=onlyMonth?`Composição · ${financeMonthsPt[monthIndex]}`:'Composição detalhada disponível';
-  const detailNote=$('#financeOfficeDashboard .finance-cash-panel .small-note');if(detailNote)detailNote.textContent='A composição separada por operação, imposto, investimento e pró-labore está disponível a partir de outubro; os meses anteriores mostram despesas totais.';
-  const expenseNote=$('#financeExpenses').parentElement.querySelector('small');if(expenseNote)expenseNote.textContent=onlyMonth&&selectedBreakdown?'Detalhamento separado no consolidado':'Despesas totais informadas no consolidado financeiro';
-  const prolaboreNote=$('#financeProLabore').parentElement.querySelector('small');if(prolaboreNote)prolaboreNote.textContent='Detalhamento disponível a partir de outubro; Santander histórico e Nubank desde dezembro';
-  const tableHeaders=$$('#financeTableBody').length?$('#financeTableBody').closest('table').querySelectorAll('thead th'):[];if(tableHeaders[2])tableHeaders[2].textContent='Despesas totais';
-  $('#financeProLabore').textContent = onlyMonth ? (selectedBreakdown ? money(selectedBreakdown.proLabore) : '—') : money(totalProlabore);
-  $('#financeSetAside').textContent = onlyMonth ? (selectedBreakdown ? money(selectedBreakdown.tax + selectedBreakdown.investmentTransfer) : '—') : money(totalTax + totalInvestment);
+  $('#financeOfficeDashboard .finance-cash-panel .panel-title h3').textContent=onlyMonth?`Composição · ${financeMonthsPt[monthIndex]}`:'Composição dos períodos conciliados';
+  const detailNote=$('#financeOfficeDashboard .finance-cash-panel .small-note');if(detailNote)detailNote.textContent='Julho, agosto, setembro e dezembro foram conciliados com o extrato Asaas. Os demais meses mantêm o histórico anterior e não entram nesta revisão.';
+  const expenseNote=$('#financeExpenses').parentElement.querySelector('small');if(expenseNote)expenseNote.textContent='Somente despesas operacionais confirmadas; itens sem identificação ficam separados.';
+  const prolaboreNote=$('#financeProLabore').parentElement.querySelector('small');if(prolaboreNote)prolaboreNote.textContent='Nubank = pró-labore; Santander nos meses revisados = distribuição de lucro.';
+  const tableHeaders=$$('#financeTableBody').length?$('#financeTableBody').closest('table').querySelectorAll('thead th'):[];if(tableHeaders[2])tableHeaders[2].textContent='Despesas operacionais confirmadas';if(tableHeaders[3])tableHeaders[3].textContent='Não identificadas';
+  $('#financeProLabore').textContent = onlyMonth ? (selectedReconciled ? money(selectedBreakdown.proLabore) : '—') : money(totalProlabore);
+  $('#financeSetAside').textContent = onlyMonth ? (selectedReconciled ? money(selectedBreakdown.tax + selectedBreakdown.investmentTransfer) : '—') : money(totalTax + totalInvestment);
+  $('#financeUnidentified').textContent = onlyMonth ? (data.monthlyUnidentifiedExpenses[monthIndex] == null ? '—' : money(data.monthlyUnidentifiedExpenses[monthIndex])) : money(totalUnidentified);
   $('#financeSetAsideDetail').textContent = onlyMonth ? (selectedBreakdown ? `${money(selectedBreakdown.tax)} em impostos · ${money(selectedBreakdown.investmentTransfer)} para investimento` : 'Detalhamento não disponível neste mês') : 'Soma dos valores detalhados disponíveis';
   const currentBalance=data.december?.currentBalance;
   $('#financeCashBalance').textContent = Number.isFinite(currentBalance)&&(!onlyMonth||monthIndex===11) ? money(currentBalance) : '—';
@@ -427,13 +451,13 @@ function renderFinanceDashboard() {
   const sourceRows = onlyMonth ? data.expenseDetails.filter(row => row.month === financeMonthsPt[monthIndex]) : data.expenseDetails;
   const expensesForDonut = onlyMonth ? selectedBreakdown : null;
   const distribution = expensesForDonut ? [
-    { label:'Despesas operacionais',value:expensesForDonut.operatingExpenses,color:'expense' },{label:'Impostos',value:expensesForDonut.tax,color:'tax'},{label:'Investimentos',value:expensesForDonut.investmentTransfer,color:'invest'},{label:'Pró-labore',value:expensesForDonut.proLabore,color:'prolabore'}
-  ] : [{label:'Despesas operacionais detalhadas',value:knownExpenses,color:'expense'},{label:'Impostos detalhados',value:totalTax,color:'tax'},{label:'Investimentos detalhados',value:totalInvestment,color:'invest'},{label:'Pró-labore detalhado',value:totalProlabore,color:'prolabore'}];
+    { label:'Despesas operacionais confirmadas',value:expensesForDonut.operatingExpenses,color:'expense' },{label:'Não identificadas',value:expensesForDonut.unidentified||0,color:'unknown'},{label:'Impostos',value:expensesForDonut.tax,color:'tax'},{label:'Investimentos',value:expensesForDonut.investmentTransfer,color:'invest'},{label:'Pró-labore',value:expensesForDonut.proLabore,color:'prolabore'},{label:'Distribuição de lucro · Santander',value:expensesForDonut.profitDistribution||0,color:'cyan'}
+  ] : [{label:'Despesas operacionais confirmadas',value:knownExpenses,color:'expense'},{label:'Não identificadas nos meses conciliados',value:totalUnidentified,color:'unknown'},{label:'Impostos · meses conciliados',value:totalTax,color:'tax'},{label:'Investimentos · meses conciliados',value:totalInvestment,color:'invest'},{label:'Pró-labore · meses conciliados',value:totalProlabore,color:'prolabore'},{label:'Distribuição de lucro · Santander',value:totalProfitDistribution,color:'cyan'}];
   const denominator = Math.max(1, distribution.reduce((sum,item)=>sum+item.value,0));
-  let accum=0; const stops=distribution.map(item=>{const start=accum;accum+=item.value/denominator*100;return `${item.color==='expense'?'var(--danger)':item.color==='tax'?'var(--gold)':item.color==='invest'?'var(--accent)':'var(--cyan)'} ${start}% ${accum}%`;}).join(',');
+  let accum=0; const stops=distribution.map(item=>{const start=accum;accum+=item.value/denominator*100;return `${item.color==='expense'?'var(--danger)':item.color==='tax'?'var(--gold)':item.color==='invest'?'var(--accent)':item.color==='unknown'?'var(--muted)':'var(--cyan)'} ${start}% ${accum}%`;}).join(',');
   $('#financeDonut').style.background = `conic-gradient(${stops})`;
   $('#financeBreakdown').innerHTML = distribution.map(item=>`<div><i class="${item.color}"></i><span>${item.label}</span><strong>${money(item.value)}</strong></div>`).join('');
-  $('#financeTableBody').innerHTML = indices.map(index=>{const b=data.monthlyBreakdown[index], revenue=data.monthlyRevenue[index], result=data.monthlyNetResult[index];return `<tr class="${index===monthIndex?'current-month':''}"><th scope="row">${financeMonthsPt[index]}${index===11?' · parcial':''}</th><td>${money(revenue)}</td><td>${money(data.monthlyExpenses[index])}</td><td>${b?money(b.tax):'—'}</td><td>${b?money(b.investmentTransfer):'—'}</td><td>${b?money(b.proLabore):'—'}</td><td>${money(result)}</td><td><span class="finance-status ${index===11?'partial':b?'confirmed':'pending'}">${index===11?'Parcial · 06/12':b?'Consolidado':'Total da planilha'}</span></td></tr>`;}).join('');
+  $('#financeTableBody').innerHTML = indices.map(index=>{const b=data.monthlyBreakdown[index], revenue=data.monthlyRevenue[index], result=data.monthlyNetResult[index];const reconciled=auditedMonths.includes(index);return `<tr class="${index===monthIndex?'current-month':''}"><th scope="row">${financeMonthsPt[index]}${index===11?' · parcial':''}</th><td>${money(revenue)}</td><td>${reconciled?money(data.monthlyExpenses[index]):'—'}</td><td>${data.monthlyUnidentifiedExpenses[index]==null?'—':money(data.monthlyUnidentifiedExpenses[index])}</td><td>${b?money(b.tax):'—'}</td><td>${b?money(b.investmentTransfer):'—'}</td><td>${b?money(b.proLabore):'—'}</td><td>${reconciled?money(result):'—'}</td><td><span class="finance-status ${index===11?'partial':reconciled?'confirmed':'pending'}">${index===11?'Parcial · 06/12':reconciled?'Asaas conciliado':'Pendente de conciliação'}</span></td></tr>`;}).join('');
   $('#financeExpenseDetailBody').innerHTML = sourceRows.map(item=>`<tr><th scope="row">${item.month}/2026</th><td>${item.name.replace('Ferramenta digital via EBANX — Oficina','ChatGPT (EBANX) — Oficina')}</td><td>${money(item.value)}</td><td>${item.detail}</td></tr>`).join('') || '<tr><td colspan="4">Nenhuma despesa detalhada para este período.</td></tr>';
 }
 
