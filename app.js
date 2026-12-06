@@ -239,7 +239,7 @@ const financeSnapshot2026 = {
     null, null, null, null, null, null, null, null, null,
     { operatingExpenses: 575.39, tax: 58.52, investmentTransfer: 1111.80, proLabore: 1479.65, personal: 30, aporte: 39 },
     { operatingExpenses: 235.40, tax: 19.75, investmentTransfer: 375.30, proLabore: 938.70, personal: 30, aporte: 0 },
-    { operatingExpenses: 35.00, tax: 16.67, investmentTransfer: 316.63, proLabore: 333.30, personal: 0, aporte: 0 }
+    { operatingExpenses: 304.50, tax: 16.67, investmentTransfer: 316.63, proLabore: 333.30, personal: 0, aporte: 0 }
   ],
   expenseDetails: [
     { month: 'Out', name: 'Outras despesas operacionais', value: 42.19, detail: '1 lançamento' },
@@ -252,9 +252,12 @@ const financeSnapshot2026 = {
     { month: 'Nov', name: 'Painel ExPay', value: 22.00, detail: '2 lançamentos' },
     { month: 'Nov', name: 'Colaboradora', value: 80.00, detail: '1 pagamento' },
     { month: 'Nov', name: 'Nova Tech', value: 30.00, detail: '1 lançamento' },
-    { month: 'Dez', name: 'Anúncios Facebook', value: 35.00, detail: '1 lançamento até 06/12' }
+    { month: 'Dez', name: 'Anúncios Facebook — Oficina', value: 35.00, detail: '1 lançamento até 06/12' },
+    { month: 'Dez', name: 'Ferramenta digital via EBANX — Oficina', value: 103.40, detail: '1 lançamento até 06/12' },
+    { month: 'Dez', name: 'Fatura cartão Asaas — ferramentas, sem discriminação por loja', value: 161.02, detail: '2 pagamentos de fatura até 06/12' },
+    { month: 'Dez', name: 'Taxas Asaas — SMS, pagamento e notificação', value: 5.08, detail: 'Taxas até 06/12' }
   ],
-  december: { revenue: 660, operatingExpenses: 35.00, operatingResult: 625.00, tax: 16.67, investmentTransfer: 316.63, proLabore: 333.30, currentBalance: 231.02 }
+  december: { revenue: 660, operatingExpenses: 304.50, operatingResult: 355.50, tax: 16.67, investmentTransfer: 316.63, proLabore: 333.30, currentBalance: 231.02 }
 };
 
 const divaFinanceSnapshot2026 = {
@@ -263,7 +266,7 @@ const divaFinanceSnapshot2026 = {
     { month: 'Jul', spend: 32.30, sales: 0, revenue: 0 },
     { month: 'Out', spend: 226.09, sales: 1, revenue: 47.90 },
     { month: 'Nov', spend: 258.26, sales: 2, revenue: 95.80 },
-    { month: 'Dez', spend: 22.83, sales: 0, revenue: 0 }
+    { month: 'Dez', spend: 31.51, sales: 0, revenue: 0 }
   ]
 };
 
