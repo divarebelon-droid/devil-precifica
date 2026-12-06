@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261206-8">
   <link rel="stylesheet" href="allocation-styles.css">
-  <link rel="stylesheet" href="finance-dashboard.css?v=20261206-5">
+  <link rel="stylesheet" href="finance-dashboard.css?v=20261206-6">
 </head>
 <body>
   <main id="cloudApp">
@@ -139,6 +139,14 @@
           <p>Oficina &#183; julho, agosto, setembro e dezembro reclassificados com base no extrato Asaas. Dezembro parcial at&eacute; 06/12/2026.</p>
         </div>
         <div class="finance-source-note" role="note"><span>i</span><p>Este painel mostra somente a Oficina. Julho, agosto, setembro e dezembro foram conciliados pelo extrato Asaas: retiradas ao Santander aparecem como distribuição de lucro; Mercado Pago como reserva fiscal/investimento; Nubank como pró-labore; valores pessoais e itens sem finalidade confirmada ficam separados. O Pix de R$ 2.000 de Antônio Bastos de Castro foi presente familiar e não é receita da empresa. A planilha histórica ainda difere do extrato nas saídas de julho (+R$ 157,30 na planilha), agosto (+R$ 175,95 no Asaas) e setembro (+R$ 408,48 no Asaas); essas diferenças não foram tratadas como despesas confirmadas. Os demais meses mantêm os registros anteriores e não entram nesta reclassificação.</p></div>
+        <section class="panel statement-import-panel" id="oficinaStatementPanel" aria-labelledby="oficinaStatementTitle">
+          <div class="panel-title"><div><span class="section-num">+</span><h3 id="oficinaStatementTitle">Conciliar extrato da Oficina</h3></div><label class="statement-upload" for="oficinaStatementFile">Carregar extrato</label><input id="oficinaStatementFile" type="file" accept=".csv,.ofx,text/csv,application/x-ofx" hidden></div>
+          <p class="small-note">O arquivo original &eacute; lido neste navegador e n&atilde;o &eacute; enviado. Os lan&ccedil;amentos ficam separados no perfil Oficina; sugest&otilde;es n&atilde;o confirmadas permanecem para revis&atilde;o.</p>
+          <div class="statement-import-status" id="oficinaStatementStatus" role="status">CSV ou OFX &middot; at&eacute; 5 MB por arquivo</div>
+          <div class="statement-reference" id="oficinaAdsReference"></div>
+          <div class="statement-summary" id="oficinaStatementSummary"></div>
+          <div class="finance-table-wrap"><table class="finance-table statement-table"><thead><tr><th>Data</th><th>Descri&ccedil;&atilde;o</th><th>Classifica&ccedil;&atilde;o</th><th>Valor</th></tr></thead><tbody id="oficinaStatementRows"></tbody></table></div>
+        </section>
         <div class="metric-grid finance-metrics">
           <article class="metric-card primary"><span>Receitas recebidas &#183; dez at&eacute; agora</span><strong id="financeRevenue">R$ 0,00</strong><small>Conferido no controle de caixa</small></article>
           <article class="metric-card"><span>Despesas operacionais &#183; dez</span><strong id="financeExpenses">R$ 0,00</strong><small>Sem imposto nem transfer&ecirc;ncia para investimento</small></article>
@@ -179,6 +187,14 @@
             <p>Dados da aba DIVA REBEL e da aba Alunas Pagas; cobran&ccedil;as conferidas no Payment Link do Asaas.</p>
           </div>
           <div class="finance-source-note" role="note"><span>i</span><p>Este painel &eacute; separado da Oficina. A planilha registra 3 alunas pagas e R$ 143,70 em vendas nominais. O Asaas mostra R$ 145,68 processados: dois Pix recebidos (R$ 95,80) e um cart&atilde;o confirmado (R$ 49,88). A diferen&ccedil;a de R$ 1,98 est&aacute; destacada para confer&ecirc;ncia, sem presumir que seja tarifa.</p></div>
+          <section class="panel statement-import-panel" id="divaStatementPanel" aria-labelledby="divaStatementTitle">
+            <div class="panel-title"><div><span class="section-num">+</span><h3 id="divaStatementTitle">Conciliar extrato da Diva Rebel</h3></div><label class="statement-upload" for="divaStatementFile">Carregar extrato</label><input id="divaStatementFile" type="file" accept=".csv,.ofx,text/csv,application/x-ofx" hidden></div>
+          <p class="small-note">O arquivo original &eacute; lido neste navegador e n&atilde;o &eacute; enviado. Os lan&ccedil;amentos ficam separados no perfil Diva Rebel; sugest&otilde;es n&atilde;o confirmadas permanecem para revis&atilde;o.</p>
+            <div class="statement-import-status" id="divaStatementStatus" role="status">CSV ou OFX &middot; at&eacute; 5 MB por arquivo</div>
+            <div class="statement-reference" id="divaAdsReference"></div>
+            <div class="statement-summary" id="divaStatementSummary"></div>
+            <div class="finance-table-wrap"><table class="finance-table statement-table"><thead><tr><th>Data</th><th>Descri&ccedil;&atilde;o</th><th>Classifica&ccedil;&atilde;o</th><th>Valor</th></tr></thead><tbody id="divaStatementRows"></tbody></table></div>
+          </section>
           <div class="metric-grid finance-metrics finance-diva-metrics">
             <article class="metric-card primary"><span>Vendas nominais registradas</span><strong id="divaCourseRevenue">R$ 143,70</strong><small>3 alunas pagas &#183; R$ 47,90 cada</small></article>
             <article class="metric-card"><span>Processado no Asaas</span><strong id="divaAsaasGross">R$ 145,68</strong><small>2 Pix recebidos + 1 cart&atilde;o confirmado</small></article>
@@ -391,7 +407,7 @@
   <div class="toast" id="toast" role="status"></div>
   <iframe id="cloudTransport" name="cloudTransport" hidden title="Sincronização segura"></iframe>
   <script>window.addEventListener('error',function(e){var el=document.getElementById('loginError');if(el)el.textContent='Falha ao iniciar: '+e.message;});</script>
-  <script src="app.js?v=20261206-9" onload="window.APP_LOADED=true" onerror="document.getElementById('loginError').textContent='Falha ao baixar o sistema.'"></script>
+  <script src="app.js?v=20261206-10" onload="window.APP_LOADED=true" onerror="document.getElementById('loginError').textContent='Falha ao baixar o sistema.'"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </body>
 </html>

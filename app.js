@@ -411,6 +411,7 @@ function renderFinanceDashboard() {
     const maxSpend = Math.max(1, ...selectedAds.map(item => item.spend));
     $('#divaAdsChart').innerHTML = selectedAds.map(item => `<div class="finance-bar-row ${item.month === 'Dez' ? 'is-current' : ''}" aria-label="${item.month}: ${money(item.spend)} investidos"><span class="finance-month">${item.month}</span><div class="finance-bar-track"><i style="width:${item.spend ? Math.max(3, item.spend / maxSpend * 100) : 0}%"></i></div><strong>${money(item.spend)}</strong></div>`).join('') || '<p class="small-note">Sem dados neste mês.</p>';
     $('#divaAdsTableBody').innerHTML = selectedAds.map(item => `<tr><th scope="row">${item.month}/2026</th><td>${money(item.spend)}</td><td>${item.sales}</td><td>${money(item.revenue)}</td><td>${item.spend ? `${(item.revenue / item.spend).toFixed(2).replace('.', ',')}x` : '—'}</td></tr>`).join('') || '<tr><td colspan="5">Sem dados para o período.</td></tr>';
+    renderCompanyStatementPanel('diva');
     const salesNote = $('#divaCourseRevenue')?.parentElement?.querySelector('small');
     if (salesNote) salesNote.textContent = `${onlyMonth ? monthlySales : sales.paidStudents} vendas identificadas${onlyMonth ? ' neste mês' : ' no histórico'}`;
     return;
@@ -459,6 +460,7 @@ function renderFinanceDashboard() {
   $('#financeBreakdown').innerHTML = distribution.map(item=>`<div><i class="${item.color}"></i><span>${item.label}</span><strong>${money(item.value)}</strong></div>`).join('');
   $('#financeTableBody').innerHTML = indices.map(index=>{const b=data.monthlyBreakdown[index], revenue=data.monthlyRevenue[index], result=data.monthlyNetResult[index];const reconciled=auditedMonths.includes(index);return `<tr class="${index===monthIndex?'current-month':''}"><th scope="row">${financeMonthsPt[index]}${index===11?' · parcial':''}</th><td>${money(revenue)}</td><td>${reconciled?money(data.monthlyExpenses[index]):'—'}</td><td>${data.monthlyUnidentifiedExpenses[index]==null?'—':money(data.monthlyUnidentifiedExpenses[index])}</td><td>${b?money(b.tax):'—'}</td><td>${b?money(b.investmentTransfer):'—'}</td><td>${b?money(b.proLabore):'—'}</td><td>${reconciled?money(result):'—'}</td><td><span class="finance-status ${index===11?'partial':reconciled?'confirmed':'pending'}">${index===11?'Parcial · 06/12':reconciled?'Asaas conciliado':'Pendente de conciliação'}</span></td></tr>`;}).join('');
   $('#financeExpenseDetailBody').innerHTML = sourceRows.map(item=>`<tr><th scope="row">${item.month}/2026</th><td>${item.name.replace('Ferramenta digital via EBANX — Oficina','ChatGPT (EBANX) — Oficina')}</td><td>${money(item.value)}</td><td>${item.detail}</td></tr>`).join('') || '<tr><td colspan="4">Nenhuma despesa detalhada para este período.</td></tr>';
+  renderCompanyStatementPanel('oficina');
 }
 
 function renderAlineFinanceDashboard() {
@@ -555,6 +557,89 @@ async function importAlineStatement(file) {
     $('#alineStatementFile').value='';
   } catch(error) { status.textContent=error.message||'Não foi possível ler este extrato.'; }
 }
+
+const companyStatementKinds = {
+  pending: 'Revisar identificação', revenue: 'Receita da empresa', operating: 'Despesa operacional',
+  ad_pending: 'Anúncio · conta a confirmar', ad_this_business: 'Anúncio · este negócio',
+  ad_other_business: 'Anúncio · outro negócio', tax: 'Imposto', investment: 'Investimento / reserva',
+  owner_draw: 'Pró-labore / retirada', internal: 'Transferência interna', non_business: 'Pessoal / não empresarial'
+};
+function normalizedFinanceText(value='') { return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
+function classifyCompanyTransaction(description, amount, business) {
+  const text=normalizedFinanceText(description);
+  if (/meta|facebook|instagram ads|facebook ads/.test(text)) return 'ad_pending';
+  if (/ant[oô]nio bastos|antonio bastos|presente familiar|ajuda familiar/.test(text)) return 'non_business';
+  if (/transferencia entre|transferencia propria|pagamento de fatura|pagamento cartao|carga cartao|recarga cartao|asaas card/.test(text)) return 'internal';
+  if (/das|darf|imposto|tributo|gps/.test(text)) return 'tax';
+  if (/mercado pago|investimento|aplicacao|reserva|aporte/.test(text)) return 'investment';
+  if (/pro.?labore|salario|nubank/.test(text)) return 'owner_draw';
+  if (/santander/.test(text)) return 'owner_draw';
+  if (amount>0) {
+    if (business==='diva' && /reuniao garantida|curso|venda|asaas/.test(text)) return 'revenue';
+    const matches=(profile().clients||[]).filter(client=>{const name=normalizedFinanceText(client.name).trim();return name.length>2&&text.includes(name);});
+    return matches.length===1?'revenue':'pending';
+  }
+  if (/openai|chatgpt|claude|clickup|adobe|canva|google workspace|eb|ebanx|fernanda|karina|contabilidade|software|assinatura/.test(text)) return 'operating';
+  return 'pending';
+}
+function companyTransactions(business) {
+  const p=state.profiles[business];
+  if (!p.statementImport || typeof p.statementImport!=='object') p.statementImport={transactions:[],importedAt:'',sourceFiles:[]};
+  if (!Array.isArray(p.statementImport.transactions)) p.statementImport.transactions=[];
+  if (!Array.isArray(p.statementImport.sourceFiles)) p.statementImport.sourceFiles=[];
+  return p.statementImport.transactions;
+}
+async function readCompanyStatementFile(file) {
+  const bytes=await file.arrayBuffer();
+  try { return new TextDecoder('utf-8',{fatal:true}).decode(bytes); }
+  catch { return new TextDecoder('windows-1252').decode(bytes); }
+}
+function companyAdsLedger(business) {
+  const ledger=state.externalSync?.adSpend?.[business];
+  return Array.isArray(ledger)?ledger:[];
+}
+function renderCompanyStatementPanel(business) {
+  const prefix=business==='oficina'?'oficina':'diva', profileData=state.profiles[business];
+  const input=$(`#${prefix}StatementFile`), status=$(`#${prefix}StatementStatus`), ref=$(`#${prefix}AdsReference`), summary=$(`#${prefix}StatementSummary`), body=$(`#${prefix}StatementRows`);
+  if(!input||!status||!ref||!summary||!body)return;
+  const transactions=companyTransactions(business), ledger=companyAdsLedger(business);
+  const sheetName=business==='oficina'?'OFICINA Financeiro':'DIVA REBEL';
+  const adTx=transactions.filter(row=>String(row.category).startsWith('ad_'));
+  const byMonth=new Map(); adTx.forEach(row=>{const month=String(row.date||'').slice(0,7);if(!/^\d{4}-\d{2}$/.test(month))return;const item=byMonth.get(month)||{pending:0,assigned:0,other:0};const amount=Math.abs(Number(row.amount)||0);if(row.category==='ad_pending')item.pending+=amount;if(row.category==='ad_this_business')item.assigned+=amount;if(row.category==='ad_other_business')item.other+=amount;byMonth.set(month,item);});
+  const ledgerRows=ledger.map(row=>{const local=byMonth.get(row.month)||{pending:0,assigned:0,other:0};return `<div><strong>${escapeHtml(row.month)}</strong>: planilha ${money(row.amount)} (${escapeHtml(row.source||sheetName)}); extrato marcado para este negócio ${money(local.assigned)}; anúncio do cartão aguardando atribuição ${money(local.pending)}${local.other?`; marcado para o outro painel ${money(local.other)}`:''}.</div>`;});
+  ref.innerHTML=`<strong>Conferência de tráfego · fonte: ${escapeHtml(sheetName)}</strong><div>O cartão é compartilhado. Compras Meta/Facebook do extrato ficam sem atribuição até você classificá-las; os valores da aba desta empresa são exibidos por mês e não são inferidos pelo cartão.</div>${ledgerRows.join('')||'<div>Não há referência mensal de anúncios sincronizada desta aba.</div>'}${state.externalSync?.adSpendUpdatedAt?`<small>Sincronizado ${escapeHtml(new Date(state.externalSync.adSpendUpdatedAt).toLocaleString('pt-BR'))}.</small>`:''}`;
+  const selectedMonth=business==='oficina'?($('#officeFinancePeriod')?.value||'2026'):($('#divaFinancePeriod')?.value||'2026');
+  const rows=transactions.filter(row=>selectedMonth==='2026'||String(row.date||'').startsWith(selectedMonth)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const total=category=>rows.filter(row=>row.category===category).reduce((sum,row)=>sum+Math.abs(Number(row.amount)||0),0);
+  const revenue=rows.filter(row=>row.category==='revenue').reduce((sum,row)=>sum+Number(row.amount||0),0), expenses=total('operating'), adSpend=total('ad_this_business'), open=rows.filter(row=>['pending','ad_pending'].includes(row.category)).reduce((sum,row)=>sum+Math.abs(Number(row.amount)||0),0);
+  const taxes=total('tax');
+  summary.innerHTML=[['Receitas identificadas',money(revenue)],['Despesas operacionais',money(expenses)],['Anúncios deste negócio',money(adSpend)],['Resultado após anúncios',money(revenue-expenses-adSpend)],['Impostos separados',money(taxes)],['A revisar',money(open)]].map(([label,value])=>`<div><span>${label}</span><strong>${value}</strong></div>`).join('');
+  const selectedName=business==='oficina'?'Oficina':'Diva Rebel';
+  status.textContent=profileData.statementImport.importedAt?`Último arquivo processado ${new Date(profileData.statementImport.importedAt).toLocaleString('pt-BR')}. Dados separados do painel ${selectedName}.`:`CSV ou OFX · até 5 MB por arquivo; até 5.000 lançamentos.`;
+  body.innerHTML=rows.slice(0,300).map(row=>`<tr><td>${formatDate(row.date)}</td><td>${escapeHtml(row.description)}</td><td><select data-company-statement-class data-business="${business}" data-row-id="${escapeHtml(row.id)}" aria-label="Classificação do lançamento"><option value="pending">${companyStatementKinds.pending}</option>${Object.entries(companyStatementKinds).filter(([key])=>key!=='pending').map(([key,label])=>`<option value="${key}" ${row.category===key?'selected':''}>${label}</option>`).join('')}</select></td><td class="${row.amount<0?'negative':''}">${money(row.amount)}</td></tr>`).join('')||'<tr class="statement-empty"><td colspan="4">Carregue um extrato CSV ou OFX para revisar os lançamentos deste painel.</td></tr>';
+  if(input.dataset.bound!=='true'){input.dataset.bound='true';input.addEventListener('change',event=>importCompanyStatement(business,event.currentTarget.files?.[0]));}
+}
+async function importCompanyStatement(business,file) {
+  if(!file)return;
+  const prefix=business==='oficina'?'oficina':'diva',status=$(`#${prefix}StatementStatus`),input=$(`#${prefix}StatementFile`);
+  if(file.size>5*1024*1024){status.textContent='O arquivo excede o limite de 5 MB.';input.value='';return;}
+  try {
+    const text=await readCompanyStatementFile(file),parsed=/\.ofx$/i.test(file.name)||/<OFX/i.test(text)?parseOfxStatement(text):parseCsvStatement(text);
+    if(!parsed.length)throw new Error('Não encontrei lançamentos válidos neste extrato.');
+    if(parsed.length>5000)throw new Error('Este extrato excede 5.000 lançamentos. Divida-o por período.');
+    const p=state.profiles[business],store=p.statementImport||(p.statementImport={transactions:[],importedAt:'',sourceFiles:[]}),existing=new Set(store.transactions.map(row=>row.id));let added=0;
+    const next=parsed.map(row=>({...row,id:`${business}:${row.id}`,category:classifyCompanyTransaction(row.description,row.amount,business)})).filter(row=>!existing.has(row.id));
+    next.forEach(row=>{store.transactions.push(row);existing.add(row.id);added++;});
+    const priorImportedAt=store.importedAt,importedAt=new Date().toISOString();store.importedAt=importedAt;store.sourceFiles.push({name:String(file.name).slice(0,180),importedAt,rows:parsed.length,added});
+    if(JSON.stringify(state).length>1400000){store.transactions=store.transactions.filter(row=>!next.some(item=>item.id===row.id));store.sourceFiles.pop();store.importedAt=priorImportedAt;throw new Error('O armazenamento está próximo do limite seguro. Remova lançamentos duplicados ou importe um período menor.');}
+    save();renderFinanceDashboard();status.textContent=`${added} lançamento${added===1?' importado':'s importados'} de ${file.name}. Confira as sugestões antes de usá-las no resultado.`;input.value='';
+  } catch(error){status.textContent=error.message||'Não foi possível ler este extrato.';input.value='';}
+}
+document.addEventListener('change',event=>{
+  const select=event.target.closest('[data-company-statement-class]');if(!select)return;
+  const business=select.dataset.business,record=companyTransactions(business).find(row=>row.id===select.dataset.rowId);if(!record)return;
+  record.category=select.value;save();renderFinanceDashboard();
+});
 
 function renderStructure() {
   const c = profile().config, m = calculate();
