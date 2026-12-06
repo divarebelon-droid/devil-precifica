@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="allocation-styles.css">
-  <link rel="stylesheet" href="finance-dashboard.css?v=20261206-2">
+  <link rel="stylesheet" href="finance-dashboard.css?v=20261206-5">
 </head>
 <body>
   <main id="cloudApp">
@@ -51,6 +51,7 @@
       <div class="business-switch" role="group" aria-label="Empresa ativa">
         <button class="business-btn active" data-business="oficina"><span class="business-dot oficina"></span>Oficina</button>
         <button class="business-btn" data-business="diva"><span class="business-dot diva"></span>Diva Rebel</button>
+        <button class="business-btn personal" data-business="aline"><span class="business-dot aline"></span>Aline Lima</button>
       </div>
 
       <nav class="nav" aria-label="Navegação principal">
@@ -132,6 +133,7 @@
 
       <section class="view" id="view-financeiro">
         <div id="financeOfficeDashboard">
+        <div class="finance-period-control"><label for="officeFinancePeriod">Período</label><select id="officeFinancePeriod" class="finance-period-select"><option value="2026">Ano de 2026</option></select><span>Valores conforme a conciliação disponível.</span></div>
         <div class="section-intro finance-intro">
           <div><p class="kicker">PAINEL FINANCEIRO &#183; OFICINA</p><h2>O que entrou e saiu da empresa.</h2></div>
           <p>Oficina &#183; receitas de jan&ndash;set pela planilha e out&ndash;dez pelo Asaas. Dezembro parcial at&eacute; 06/12/2026.</p>
@@ -169,6 +171,7 @@
         </div>
 
         <div id="financeDivaDashboard" hidden>
+          <div class="finance-period-control"><label for="divaFinancePeriod">Período</label><select id="divaFinancePeriod" class="finance-period-select"><option value="2026">Ano de 2026</option></select><span>Vendas e anúncios registrados por período.</span></div>
           <div class="section-intro finance-intro">
             <div><p class="kicker">PAINEL FINANCEIRO &#183; DIVA REBEL</p><h2>Reuni&atilde;o Garantida, vendas e an&uacute;ncios.</h2></div>
             <p>Dados da aba DIVA REBEL e da aba Alunas Pagas; cobran&ccedil;as conferidas no Payment Link do Asaas.</p>
@@ -198,6 +201,26 @@
             <div class="panel-title"><div><span class="section-num">03</span><h3>Vendas e investimento por m&ecirc;s</h3></div><span class="finance-updated">Fonte: DIVA REBEL</span></div>
             <div class="finance-table-wrap"><table class="finance-table"><thead><tr><th>M&ecirc;s</th><th>Investimento em an&uacute;ncios</th><th>Vendas no relat&oacute;rio</th><th>Receita nominal atribu&iacute;da</th><th>ROAS calculado</th></tr></thead><tbody id="divaAdsTableBody"></tbody></table></div>
           </article>
+        </div>
+        <div id="financeAlineDashboard" hidden>
+          <div class="section-intro finance-intro">
+            <div><p class="kicker">FINANÇAS PESSOAIS · ALINE LIMA</p><h2>Seu dinheiro, mês a mês.</h2></div>
+            <p>Importe o extrato da sua conta pessoal para ver entradas, despesas e para onde o dinheiro está indo.</p>
+          </div>
+          <div class="finance-period-control"><label for="alineFinancePeriod">Período</label><select id="alineFinancePeriod" class="finance-period-select"><option value="all">Todo o histórico</option></select><label class="statement-upload" for="alineStatementFile">Carregar extrato</label><input id="alineStatementFile" type="file" accept=".csv,.ofx,text/csv,application/x-ofx" hidden><span id="alineImportStatus">CSV ou OFX · lido neste navegador</span></div>
+          <div class="finance-source-note" role="note"><span>i</span><p>O extrato é lido neste navegador. Para manter seu histórico entre aparelhos, os lançamentos interpretados são salvos no perfil privado Aline Lima. Transferências entre suas contas ficam separadas das receitas e despesas quando identificadas.</p></div>
+          <div class="metric-grid finance-metrics personal-metrics">
+            <article class="metric-card primary"><span>Entradas</span><strong id="alineIncome">R$ 0,00</strong><small>No período selecionado</small></article>
+            <article class="metric-card"><span>Despesas</span><strong id="alineExpenses">R$ 0,00</strong><small>No período selecionado</small></article>
+            <article class="metric-card"><span>Saldo líquido</span><strong id="alineNet">R$ 0,00</strong><small>Entradas menos despesas</small></article>
+            <article class="metric-card"><span>Maior categoria</span><strong id="alineTopCategory">—</strong><small id="alineTopCategoryValue">Sem lançamentos</small></article>
+            <article class="metric-card"><span>Saldo no extrato</span><strong id="alineStatementBalance">—</strong><small id="alineBalanceDate">Não informado pelo arquivo</small></article>
+          </div>
+          <div class="finance-grid">
+            <article class="panel finance-chart-panel"><div class="panel-title"><div><span class="section-num">01</span><h3>Movimentação mensal</h3></div></div><div id="alineMonthlyChart" class="finance-chart" role="img" aria-label="Entradas e despesas pessoais por mês"></div><div class="finance-legend"><span><i></i>Entradas</span><span class="personal-expense-legend"><i></i>Despesas</span></div></article>
+            <article class="panel finance-cash-panel"><div class="panel-title"><div><span class="section-num">02</span><h3>Despesas por categoria</h3></div></div><div id="alineCategoryChart" class="finance-chart"></div></article>
+          </div>
+          <article class="panel finance-table-panel"><div class="panel-title"><div><span class="section-num">03</span><h3>Lançamentos do período</h3></div><span class="finance-updated" id="alineTransactionCount">0 lançamentos</span></div><div class="finance-table-wrap"><table class="finance-table personal-transactions"><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Tipo</th><th>Valor</th></tr></thead><tbody id="alineTransactionTable"></tbody></table></div><p class="small-note" id="alineEmptyState">Carregue um extrato CSV ou OFX para montar seu histórico pessoal.</p></article>
         </div>
       </section>
 
@@ -366,7 +389,7 @@
   <div class="toast" id="toast" role="status"></div>
   <iframe id="cloudTransport" name="cloudTransport" hidden title="Sincronização segura"></iframe>
   <script>window.addEventListener('error',function(e){var el=document.getElementById('loginError');if(el)el.textContent='Falha ao iniciar: '+e.message;});</script>
-  <script src="app.js?v=20261206-3" onload="window.APP_LOADED=true" onerror="document.getElementById('loginError').textContent='Falha ao baixar o sistema.'"></script>
+  <script src="app.js?v=20261206-5" onload="window.APP_LOADED=true" onerror="document.getElementById('loginError').textContent='Falha ao baixar o sistema.'"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </body>
 </html>

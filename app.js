@@ -7,7 +7,8 @@ if (typeof crypto.randomUUID !== 'function') crypto.randomUUID = () => `${Date.n
 const STORAGE_KEY = 'devil_precifica_v2';
 const businesses = {
   oficina: { label: 'OFICINA DIVA REBEL', short: 'Oficina' },
-  diva: { label: 'DIVA REBEL', short: 'Diva Rebel' }
+  diva: { label: 'DIVA REBEL', short: 'Diva Rebel' },
+  aline: { label: 'ALINE LIMA · PESSOAL', short: 'Aline Lima' }
 };
 
 const offerSeeds = {
@@ -20,7 +21,8 @@ const offerSeeds = {
     { id: crypto.randomUUID(), name: 'Reunião Garantida', deliverables: 'Produto digital e suporte previsto na oferta.', hours: 1, directCost: 0, risk: 5, premium: 30, mix: 0 },
     { id: crypto.randomUUID(), name: 'Sistema Fecha Cliente', deliverables: 'Implementação, acompanhamento e suporte.', hours: 10, directCost: 0, risk: 15, premium: 30, mix: 0 },
     { id: crypto.randomUUID(), name: 'Consultoria para Social Media', deliverables: 'Diagnóstico e direcionamento comercial.', hours: 3, directCost: 0, risk: 10, premium: 25, mix: 0 }
-  ]
+  ],
+  aline: []
 };
 
 function profileDefaults(type) {
@@ -34,7 +36,8 @@ function profileDefaults(type) {
     },
     time: { atendimento: 0, reunioes: 0, conteudo: 0, administrativo: 0 },
     splits: { invest: 30, prolabore: 30, cash: 40 },
-    offers: structuredClone(offerSeeds[type]), clients: [], receipts: []
+    offers: structuredClone(offerSeeds[type] || []), clients: [], receipts: [],
+    ...(type === 'aline' ? { personal: { transactions: [], importedAt: '', sourceFiles: [] } } : {})
   };
 }
 
@@ -101,6 +104,8 @@ window.addEventListener('message', event => {
       const loaded = result.data ? JSON.parse(result.data) : freshState();
       if (!loaded?.profiles?.oficina || !loaded?.profiles?.diva) throw new Error('Dados inválidos');
       state = loaded;
+      if (!state.profiles.aline) state.profiles.aline = profileDefaults('aline');
+      if (!state.profiles.aline.personal) state.profiles.aline.personal = { transactions: [], importedAt: '', sourceFiles: [] };
       document.body.classList.add('authenticated');
       const sync = loaded.externalSync;
       if (sync) {
@@ -150,6 +155,7 @@ function offerPrices(offer, metrics = calculate()) {
 }
 
 function setView(view) {
+  if (state.activeBusiness === 'aline' && view !== 'financeiro') view = 'financeiro';
   state.activeView = view;
   $$('.view').forEach(el => el.classList.toggle('active', el.id === `view-${view}`));
   $$('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.view === view));
@@ -160,8 +166,11 @@ function setView(view) {
 }
 
 function setBusiness(type) {
+  if (!businesses[type]) return;
   state.activeBusiness = type;
+  if (type === 'aline') setView('financeiro');
   $$('.business-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.business === type));
+  document.querySelector('.app-shell').classList.toggle('is-personal', type === 'aline');
   $('#businessLabel').textContent = businesses[type].label;
   applyBusinessCopy();
   hydrateInputs();
@@ -171,8 +180,9 @@ function setBusiness(type) {
 
 function applyBusinessCopy() {
   const diva = state.activeBusiness === 'diva';
+  const personal = state.activeBusiness === 'aline';
   const values = {
-    navClients: diva ? 'Alunas e vendas' : 'Clientes',
+    navClients: personal ? 'Finanças pessoais' : diva ? 'Alunas e vendas' : 'Clientes',
     portfolioTitle: diva ? 'Vendas e alunas' : 'Carteira atual',
     activeClientsLabel: diva ? 'Alunas / vendas' : 'Clientes ativos',
     addClientTitle: diva ? 'Adicionar aluna ou venda' : 'Adicionar cliente',
@@ -235,27 +245,19 @@ function renderDashboard() {
 const financeSnapshot2026 = {
   updatedAt: '06/12/2026',
   monthlyRevenue: [530, 320, 380, 400, 2953.11, 1220, 1770, 3263, 3155.20, 3341.89, 2607.94, 660],
+  monthlyExpenses: [80, 120, 191.56, 90, 676.18, 420, 2063.68, 2507.30, 3894.32, 3275.36, 2300.75, 971.10],
+  monthlyNetResult: [450, 200, 188.44, 310, 2276.93, 800, -293.68, 755.70, -739.12, 66.53, 307.19, -311.10],
   monthlyBreakdown: [
     null, null, null, null, null, null, null, null, null,
-    { operatingExpenses: 575.39, tax: 58.52, investmentTransfer: 1111.80, proLabore: 1479.65, personal: 30, aporte: 39 },
-    { operatingExpenses: 235.40, tax: 19.75, investmentTransfer: 375.30, proLabore: 938.70, personal: 30, aporte: 0 },
-    { operatingExpenses: 304.50, tax: 16.67, investmentTransfer: 316.63, proLabore: 333.30, personal: 0, aporte: 0 }
+    { operatingExpenses: 818.72, tax: 175.55, investmentTransfer: 994.77, proLabore: 1256.32, personal: 30, totalExpenses: 3275.36 },
+    { operatingExpenses: 833.70, tax: 109.25, investmentTransfer: 619.10, proLabore: 708.70, personal: 30, totalExpenses: 2300.75 },
+    { operatingExpenses: 304.50, tax: 16.67, investmentTransfer: 316.63, proLabore: 333.30, personal: 0, totalExpenses: 971.10 }
   ],
   expenseDetails: [
-    { month: 'Out', name: 'Outras despesas operacionais', value: 42.19, detail: '1 lançamento' },
-    { month: 'Out', name: 'Ebanx', value: 163.20, detail: '3 lançamentos' },
-    { month: 'Out', name: 'Colaboradoras', value: 80.00, detail: '1 pagamento identificado' },
-    { month: 'Out', name: 'Eventos', value: 164.33, detail: '5 lançamentos' },
-    { month: 'Out', name: 'Painel ExPay', value: 34.00, detail: '3 lançamentos' },
-    { month: 'Out', name: 'Cartão Asaas — ferramentas', value: 91.67, detail: '4 compras; extrato sem nome da loja' },
-    { month: 'Nov', name: 'Ebanx', value: 103.40, detail: '1 lançamento' },
-    { month: 'Nov', name: 'Painel ExPay', value: 22.00, detail: '2 lançamentos' },
-    { month: 'Nov', name: 'Colaboradora', value: 80.00, detail: '1 pagamento' },
-    { month: 'Nov', name: 'Nova Tech', value: 30.00, detail: '1 lançamento' },
-    { month: 'Dez', name: 'Anúncios Facebook — Oficina', value: 35.00, detail: '1 lançamento até 06/12' },
-    { month: 'Dez', name: 'Ferramenta digital via EBANX — Oficina', value: 103.40, detail: '1 lançamento até 06/12' },
-    { month: 'Dez', name: 'Fatura cartão Asaas — ferramentas, sem discriminação por loja', value: 161.02, detail: '2 pagamentos de fatura até 06/12' },
-    { month: 'Dez', name: 'Taxas Asaas — SMS, pagamento e notificação', value: 5.08, detail: 'Taxas até 06/12' }
+    { month: 'Dez', name: 'Anuncios Facebook - Oficina', value: 35.00, detail: 'Conta de anuncios da Oficina - ate 06/12' },
+    { month: 'Dez', name: 'ChatGPT (EBANX) - Oficina', value: 103.40, detail: 'Assinatura do ChatGPT paga via EBANX' },
+    { month: 'Dez', name: 'Faturas do cartao Asaas', value: 161.02, detail: '2 pagamentos; a API nao discrimina as lojas' },
+    { month: 'Dez', name: 'Taxas Asaas', value: 5.08, detail: 'SMS, pagamento e notificacao' }
   ],
   december: { revenue: 660, operatingExpenses: 304.50, operatingResult: 355.50, tax: 16.67, investmentTransfer: 316.63, proLabore: 333.30, currentBalance: 231.02 }
 };
@@ -266,11 +268,11 @@ const divaFinanceSnapshot2026 = {
     { month: 'Jul', spend: 32.30, sales: 0, revenue: 0 },
     { month: 'Out', spend: 226.09, sales: 1, revenue: 47.90 },
     { month: 'Nov', spend: 258.26, sales: 2, revenue: 95.80 },
-    { month: 'Dez', spend: 31.51, sales: 0, revenue: 0 }
+    { month: 'Dez', spend: 34.08, sales: 0, revenue: 0 }
   ]
 };
 
-function renderFinanceDashboard() {
+function renderFinanceDashboardLegacy() {
   const isDiva = state.activeBusiness === 'diva';
   $('#financeOfficeDashboard').hidden = isDiva;
   $('#financeDivaDashboard').hidden = !isDiva;
@@ -333,6 +335,191 @@ function renderFinanceDashboard() {
     return `<tr class="${current ? 'current-month' : ''}"><th scope="row">${months[index]}${current ? ' · atual' : ''}</th><td>${reconciled ? money(revenue) : '—'}</td><td>${expenses == null ? '—' : money(expenses)}</td><td>${breakdown ? money(breakdown.tax) : '—'}</td><td>${breakdown ? money(breakdown.investmentTransfer) : '—'}</td><td>${breakdown ? money(breakdown.proLabore) : '—'}</td><td class="${result !== null && result < 0 ? 'negative' : ''}">${result === null ? '—' : money(result)}</td><td><span class="finance-status ${current ? 'partial' : index >= 9 ? 'confirmed' : reconciled ? 'confirmed' : 'pending'}">${status}</span></td></tr>`;
   }).join('');
   $('#financeExpenseDetailBody').innerHTML = data.expenseDetails.map(item => `<tr><th scope="row">${item.month}/2026</th><td>${item.name}</td><td>${money(item.value)}</td><td>${item.detail}</td></tr>`).join('');
+}
+
+const financeMonthsPt = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const financePeriods = { oficina: '2026', diva: '2026', aline: 'all' };
+function ensurePeriodOptions(select, selected) {
+  if (!select) return selected;
+  for (let index = 0; index < 12; index++) {
+    const value = `2026-${String(index + 1).padStart(2, '0')}`;
+    if (![...select.options].some(option => option.value === value)) select.add(new Option(`${financeMonthsPt[index]} / 2026`, value));
+  }
+  select.value = [...select.options].some(option => option.value === selected) ? selected : '2026';
+  return select.value;
+}
+function selectedFinanceMonth(profileType) {
+  const id = profileType === 'oficina' ? '#officeFinancePeriod' : '#divaFinancePeriod';
+  financePeriods[profileType] = ensurePeriodOptions($(id), financePeriods[profileType] || '2026');
+  return financePeriods[profileType];
+}
+function renderFinanceDashboard() {
+  const active = state.activeBusiness;
+  const liveFinance = state.financeDashboard || {};
+  const isDiva = active === 'diva', isPersonal = active === 'aline';
+  $('#financeOfficeDashboard').hidden = isDiva || isPersonal;
+  $('#financeDivaDashboard').hidden = !isDiva;
+  $('#financeAlineDashboard').hidden = !isPersonal;
+  if (isPersonal) { renderAlineFinanceDashboard(); return; }
+  const period = selectedFinanceMonth(active);
+  const onlyMonth = period !== '2026';
+  const monthIndex = onlyMonth ? Number(period.slice(5, 7)) - 1 : -1;
+  const indices = onlyMonth ? [monthIndex] : Array.from({ length: 12 }, (_, index) => index);
+  if (isDiva) {
+    const { sales, ads } = liveFinance.diva || divaFinanceSnapshot2026;
+    const selectedAds = ads.filter(item => !onlyMonth || financeMonthsPt[monthIndex] === item.month);
+    const monthlySales = onlyMonth ? (sales.monthlySales?.[monthIndex] ?? selectedAds.reduce((sum, item) => sum + item.sales, 0)) : sales.paidStudents;
+    const nominalRevenue = onlyMonth ? (sales.monthlyRevenue?.[monthIndex] ?? selectedAds.reduce((sum, item) => sum + item.revenue, 0)) : sales.nominalRevenue;
+    const spend = selectedAds.reduce((sum, item) => sum + item.spend, 0);
+    $('#divaCourseRevenue').textContent = money(nominalRevenue);
+    const asaasValue=onlyMonth?(sales.monthlyAsaasGross?.[monthIndex]||null):sales.asaasProcessed;
+    const differenceValue=onlyMonth?(sales.monthlyDifference?.[monthIndex]??null):sales.difference;
+    $('#divaAsaasGross').textContent = asaasValue==null?'—':money(asaasValue);
+    $('#divaPaymentDifference').textContent = differenceValue==null?'—':money(differenceValue);
+    $('#divaAdSpend').textContent = money(spend);
+    $('#divaCurrentPrice').textContent = money(sales.currentPrice);
+    const attributionNote=$('#financeDivaDashboard .finance-source-note p');
+    if(attributionNote)attributionNote.textContent=onlyMonth&&monthIndex!==11?'Painel separado da Oficina. Vendas e anúncios deste período são apresentados a partir das abas da planilha.':'Painel separado da Oficina. A aba DIVA REBEL registra R$ 34,08 em anúncios em dezembro; o detalhamento por campanha no consolidado soma R$ 31,51. A diferença de R$ 2,57 permanece identificada para conciliação.';
+    const attributionSpans=$$('#financeDivaDashboard .finance-attribution span');
+    if(attributionSpans.length>=2){const attributions=(sales.attributions||[]).filter(item=>!onlyMonth||item.month===financeMonthsPt[monthIndex]);const tracked=attributions.length;attributionSpans[0].textContent=tracked?`${tracked} compra(s) com UTM salva(s) em Alunas Pagas`:'Nenhuma UTM encontrada nas vendas elegíveis deste período';const utms=attributions.map(item=>item.utm).filter(Boolean);attributionSpans[1].textContent=utms.length?[...new Set(utms)].slice(0,3).join(' · '):'As UTMs aparecerão conforme forem registradas nas novas compras.';}
+    const maxSpend = Math.max(1, ...selectedAds.map(item => item.spend));
+    $('#divaAdsChart').innerHTML = selectedAds.map(item => `<div class="finance-bar-row ${item.month === 'Dez' ? 'is-current' : ''}" aria-label="${item.month}: ${money(item.spend)} investidos"><span class="finance-month">${item.month}</span><div class="finance-bar-track"><i style="width:${item.spend ? Math.max(3, item.spend / maxSpend * 100) : 0}%"></i></div><strong>${money(item.spend)}</strong></div>`).join('') || '<p class="small-note">Sem dados neste mês.</p>';
+    $('#divaAdsTableBody').innerHTML = selectedAds.map(item => `<tr><th scope="row">${item.month}/2026</th><td>${money(item.spend)}</td><td>${item.sales}</td><td>${money(item.revenue)}</td><td>${item.spend ? `${(item.revenue / item.spend).toFixed(2).replace('.', ',')}x` : '—'}</td></tr>`).join('') || '<tr><td colspan="5">Sem dados para o período.</td></tr>';
+    const salesNote = $('#divaCourseRevenue')?.parentElement?.querySelector('small');
+    if (salesNote) salesNote.textContent = `${onlyMonth ? monthlySales : sales.paidStudents} vendas identificadas${onlyMonth ? ' neste mês' : ' no histórico'}`;
+    return;
+  }
+  const data = liveFinance.oficina || financeSnapshot2026, selectedBreakdown = data.monthlyBreakdown[monthIndex];
+  const selectedRevenue = onlyMonth ? data.monthlyRevenue[monthIndex] : data.monthlyRevenue.reduce((sum, value) => sum + (Number(value) || 0), 0);
+  const knownExpenses = indices.reduce((sum, index) => sum + (data.monthlyExpenses[index] || 0), 0);
+  const totalTax = indices.reduce((sum, index) => sum + (data.monthlyBreakdown[index]?.tax || 0), 0);
+  const totalInvestment = indices.reduce((sum, index) => sum + (data.monthlyBreakdown[index]?.investmentTransfer || 0), 0);
+  const totalProlabore = indices.reduce((sum, index) => sum + (data.monthlyBreakdown[index]?.proLabore || 0), 0);
+  $('#financeRevenue').textContent = Number.isFinite(selectedRevenue) ? money(selectedRevenue) : '—';
+  $('#financeExpenses').textContent = onlyMonth ? money(data.monthlyExpenses[monthIndex]) : money(knownExpenses);
+  $('#financeResult').textContent = money(onlyMonth ? data.monthlyNetResult[monthIndex] : indices.reduce((sum,index)=>sum+data.monthlyNetResult[index],0));
+  const officeMetricLabels=$$('#financeOfficeDashboard .finance-metrics .metric-card > span');
+  if(officeMetricLabels.length>=5){const suffix=onlyMonth?` · ${financeMonthsPt[monthIndex]}`:' · ano';officeMetricLabels[0].textContent=`Receitas${suffix}`;officeMetricLabels[1].textContent=`Despesas totais${suffix}`;officeMetricLabels[2].textContent=`Resultado líquido${suffix}`;officeMetricLabels[3].textContent=`Pró-labore detalhado${suffix}`;officeMetricLabels[4].textContent=`Impostos + investimento${suffix}`;}
+  $('#financeOfficeDashboard .finance-intro > p').textContent=onlyMonth?`Oficina · ${financeMonthsPt[monthIndex]} de 2026. Valores do consolidado financeiro.`:'Oficina · histórico mensal de janeiro a dezembro de 2026.';
+  $('#financeOfficeDashboard .finance-cash-panel .panel-title h3').textContent=onlyMonth?`Composição · ${financeMonthsPt[monthIndex]}`:'Composição detalhada disponível';
+  const detailNote=$('#financeOfficeDashboard .finance-cash-panel .small-note');if(detailNote)detailNote.textContent='A composição separada por operação, imposto, investimento e pró-labore está disponível a partir de outubro; os meses anteriores mostram despesas totais.';
+  const expenseNote=$('#financeExpenses').parentElement.querySelector('small');if(expenseNote)expenseNote.textContent=onlyMonth&&selectedBreakdown?'Detalhamento separado no consolidado':'Despesas totais informadas no consolidado financeiro';
+  const prolaboreNote=$('#financeProLabore').parentElement.querySelector('small');if(prolaboreNote)prolaboreNote.textContent='Detalhamento disponível a partir de outubro; Santander histórico e Nubank desde dezembro';
+  const tableHeaders=$$('#financeTableBody').length?$('#financeTableBody').closest('table').querySelectorAll('thead th'):[];if(tableHeaders[2])tableHeaders[2].textContent='Despesas totais';
+  $('#financeProLabore').textContent = onlyMonth ? (selectedBreakdown ? money(selectedBreakdown.proLabore) : '—') : money(totalProlabore);
+  $('#financeSetAside').textContent = onlyMonth ? (selectedBreakdown ? money(selectedBreakdown.tax + selectedBreakdown.investmentTransfer) : '—') : money(totalTax + totalInvestment);
+  $('#financeSetAsideDetail').textContent = onlyMonth ? (selectedBreakdown ? `${money(selectedBreakdown.tax)} em impostos · ${money(selectedBreakdown.investmentTransfer)} para investimento` : 'Detalhamento não disponível neste mês') : 'Soma dos valores detalhados disponíveis';
+  const currentBalance=data.december?.currentBalance;
+  $('#financeCashBalance').textContent = Number.isFinite(currentBalance)&&(!onlyMonth||monthIndex===11) ? money(currentBalance) : '—';
+  const chartIndices = onlyMonth ? [monthIndex] : indices;
+  const maxRevenue = Math.max(1, ...chartIndices.map(index => data.monthlyRevenue[index] || 0));
+  $('#financeChart').innerHTML = chartIndices.map(index => { const value=data.monthlyRevenue[index]; return `<div class="finance-bar-row ${index===11?'is-current':''}" aria-label="${financeMonthsPt[index]}: ${money(value)}"><span class="finance-month">${financeMonthsPt[index]}</span><div class="finance-bar-track"><i style="width:${Math.max(3,value/maxRevenue*100)}%"></i></div><strong>${money(value)}</strong></div>`; }).join('');
+  const sourceRows = onlyMonth ? data.expenseDetails.filter(row => row.month === financeMonthsPt[monthIndex]) : data.expenseDetails;
+  const expensesForDonut = onlyMonth ? selectedBreakdown : null;
+  const distribution = expensesForDonut ? [
+    { label:'Despesas operacionais',value:expensesForDonut.operatingExpenses,color:'expense' },{label:'Impostos',value:expensesForDonut.tax,color:'tax'},{label:'Investimentos',value:expensesForDonut.investmentTransfer,color:'invest'},{label:'Pró-labore',value:expensesForDonut.proLabore,color:'prolabore'}
+  ] : [{label:'Despesas operacionais detalhadas',value:knownExpenses,color:'expense'},{label:'Impostos detalhados',value:totalTax,color:'tax'},{label:'Investimentos detalhados',value:totalInvestment,color:'invest'},{label:'Pró-labore detalhado',value:totalProlabore,color:'prolabore'}];
+  const denominator = Math.max(1, distribution.reduce((sum,item)=>sum+item.value,0));
+  let accum=0; const stops=distribution.map(item=>{const start=accum;accum+=item.value/denominator*100;return `${item.color==='expense'?'var(--danger)':item.color==='tax'?'var(--gold)':item.color==='invest'?'var(--accent)':'var(--cyan)'} ${start}% ${accum}%`;}).join(',');
+  $('#financeDonut').style.background = `conic-gradient(${stops})`;
+  $('#financeBreakdown').innerHTML = distribution.map(item=>`<div><i class="${item.color}"></i><span>${item.label}</span><strong>${money(item.value)}</strong></div>`).join('');
+  $('#financeTableBody').innerHTML = indices.map(index=>{const b=data.monthlyBreakdown[index], revenue=data.monthlyRevenue[index], result=data.monthlyNetResult[index];return `<tr class="${index===monthIndex?'current-month':''}"><th scope="row">${financeMonthsPt[index]}${index===11?' · parcial':''}</th><td>${money(revenue)}</td><td>${money(data.monthlyExpenses[index])}</td><td>${b?money(b.tax):'—'}</td><td>${b?money(b.investmentTransfer):'—'}</td><td>${b?money(b.proLabore):'—'}</td><td>${money(result)}</td><td><span class="finance-status ${index===11?'partial':b?'confirmed':'pending'}">${index===11?'Parcial · 06/12':b?'Consolidado':'Total da planilha'}</span></td></tr>`;}).join('');
+  $('#financeExpenseDetailBody').innerHTML = sourceRows.map(item=>`<tr><th scope="row">${item.month}/2026</th><td>${item.name.replace('Ferramenta digital via EBANX — Oficina','ChatGPT (EBANX) — Oficina')}</td><td>${money(item.value)}</td><td>${item.detail}</td></tr>`).join('') || '<tr><td colspan="4">Nenhuma despesa detalhada para este período.</td></tr>';
+}
+
+function renderAlineFinanceDashboard() {
+  const personal = profile().personal || (profile().personal = { transactions: [], importedAt: '', sourceFiles: [] });
+  const transactions = Array.isArray(personal.transactions) ? personal.transactions : [];
+  const years = [...new Set(transactions.map(item => String(item.date || '').slice(0,4)).filter(year => /^\d{4}$/.test(year)))].sort().reverse();
+  const select = $('#alineFinancePeriod');
+  const prior = financePeriods.aline || select.value || 'all';
+  for (const year of years) if (![...select.options].some(option=>option.value===year)) select.add(new Option(`Ano de ${year}`,year));
+  for (const item of transactions) { const month=String(item.date||'').slice(0,7); if(/^\d{4}-\d{2}$/.test(month)&&![...select.options].some(option=>option.value===month)) select.add(new Option(`${financeMonthsPt[Number(month.slice(5))-1]} / ${month.slice(0,4)}`,month)); }
+  select.value=[...select.options].some(option=>option.value===prior)?prior:'all'; financePeriods.aline=select.value;
+  const period=select.value;
+  const rows=transactions.filter(item=>period==='all'||(period.length===4?String(item.date).startsWith(period):String(item.date).startsWith(period))).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const incomes=rows.filter(row=>row.kind==='income').reduce((sum,row)=>sum+row.amount,0);
+  const expenses=rows.filter(row=>row.kind==='expense').reduce((sum,row)=>sum+Math.abs(row.amount),0);
+  const byCategory={}; rows.filter(row=>row.kind==='expense').forEach(row=>byCategory[row.category]=(byCategory[row.category]||0)+Math.abs(row.amount));
+  const top=Object.entries(byCategory).sort((a,b)=>b[1]-a[1])[0];
+  $('#alineIncome').textContent=money(incomes); $('#alineExpenses').textContent=money(expenses); $('#alineNet').textContent=money(incomes-expenses);
+  $('#alineNet').classList.toggle('negative',incomes<expenses); $('#alineTopCategory').textContent=top?.[0]||'—'; $('#alineTopCategoryValue').textContent=top?money(top[1]):'Sem lançamentos';
+  const balanceRow=rows.find(row=>Number.isFinite(row.balance));$('#alineStatementBalance').textContent=balanceRow?money(balanceRow.balance):'—';$('#alineBalanceDate').textContent=balanceRow?`Saldo informado em ${formatDate(balanceRow.balanceDate||balanceRow.date)}`:'Não veio no arquivo importado';
+  const monthTotals={}; rows.forEach(row=>{const month=String(row.date).slice(0,7);if(!/^\d{4}-\d{2}$/.test(month))return;monthTotals[month] ||= {income:0,expense:0};if(row.kind==='income')monthTotals[month].income+=row.amount;if(row.kind==='expense')monthTotals[month].expense+=Math.abs(row.amount);});
+  const chartMonths=period==='all'?Object.keys(monthTotals).sort().slice(-12):Object.keys(monthTotals).filter(month=>period.length===4?month.startsWith(period):month===period).sort();
+  const max=Math.max(1,...chartMonths.flatMap(month=>[monthTotals[month].income,monthTotals[month].expense]));
+  $('#alineMonthlyChart').innerHTML=chartMonths.map(month=>`<div class="personal-month-row"><span class="finance-month">${financeMonthsPt[Number(month.slice(5))-1]} ${month.slice(2,4)}</span><div class="personal-month-bars"><i class="income" style="width:${monthTotals[month].income/max*100}%"></i><i class="expense" style="width:${monthTotals[month].expense/max*100}%"></i></div><strong>${money(monthTotals[month].income-monthTotals[month].expense)}</strong></div>`).join('')||'<p class="small-note">Importe um extrato para ver a movimentação mensal.</p>';
+  const categories=Object.entries(byCategory).sort((a,b)=>b[1]-a[1]).slice(0,8), categoryMax=Math.max(1,...categories.map(item=>item[1]));
+  $('#alineCategoryChart').innerHTML=categories.map(([name,value])=>`<div class="finance-bar-row"><span class="finance-month">${escapeHtml(name)}</span><div class="finance-bar-track"><i style="width:${value/categoryMax*100}%"></i></div><strong>${money(value)}</strong></div>`).join('')||'<p class="small-note">As categorias aparecerão após importar o extrato.</p>';
+  $('#alineTransactionTable').innerHTML=rows.slice(0,1500).map(row=>`<tr><td>${formatDate(row.date)}</td><td>${escapeHtml(row.description)}</td><td>${escapeHtml(row.category)}</td><td>${row.kind==='income'?'Entrada':row.kind==='expense'?'Despesa':'Transferência'}</td><td class="${row.kind==='expense'?'negative':''}">${money(row.amount)}</td></tr>`).join('');
+  $('#alineTransactionCount').textContent=`${rows.length} lançamento${rows.length===1?'':'s'}`; $('#alineEmptyState').hidden=rows.length>0;
+}
+
+function parseMoneyText(value) {
+  let text=String(value||'').trim().replace(/[R$\s]/g,''); if(!text)return 0;
+  if(text.includes(',')) text=text.replace(/\./g,'').replace(',','.');
+  const number=Number(text.replace(/[^\d.-]/g,'')); return Number.isFinite(number)?number:0;
+}
+function normalizeStatementDate(value) {
+  const text=String(value||'').trim();
+  let compact=text.match(/^(\d{4})(\d{2})(\d{2})/); if(compact)return `${compact[1]}-${compact[2]}-${compact[3]}`;
+  let match=text.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/); if(match)return `${match[1]}-${match[2].padStart(2,'0')}-${match[3].padStart(2,'0')}`;
+  match=text.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/); if(match){const year=match[3].length===2?`20${match[3]}`:match[3];return `${year}-${match[2].padStart(2,'0')}-${match[1].padStart(2,'0')}`;}
+  return '';
+}
+function categorizePersonalTransaction(description, kind) {
+  const text=String(description||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  if(/transferencia entre|transferencia propria|aplicacao|resgate|investimento|aporte|movimentacao interna/.test(text)) return {kind:'transfer',category:'Transferência entre contas'};
+  if(kind==='income') return {kind,category:/pro.?labore|salario|remuneracao/.test(text)?'Pró-labore e salário':'Outras entradas'};
+  const categories=[
+    [/ifood|rappi|delivery|restaurante|lanchonete|padaria|ubereats/,'Delivery e alimentação'],
+    [/mercado livre|mercadolivre|amazon|shopee|shein|magalu|aliexpress/,'Compras online'],
+    [/supermercado|mercado|hortifruti|atacadao|carrefour|assai/,'Mercado e casa'],
+    [/uber|99app|combustivel|posto|estacionamento|metro|onibus|passagem/,'Transporte'],
+    [/farmacia|drogaria|hospital|clinica|medico|laboratorio/,'Saúde'],
+    [/netflix|spotify|google|openai|chatgpt|adobe|software|assinatura|icloud/,'Assinaturas e ferramentas'],
+    [/energia|enel|cemig|sabesp|saneamento|internet|telefone/,'Contas da casa'],
+    [/tarifa|iof|juros|anuidade/,'Tarifas e juros']
+  ];
+  return {kind:'expense',category:categories.find(([pattern])=>pattern.test(text))?.[1]||'Outras despesas'};
+}
+function parseCsvStatement(text) {
+  const lines=String(text).replace(/^\uFEFF/,'').split(/\r?\n/).filter(line=>line.trim()); if(lines.length<2) throw new Error('O CSV não tem linhas de movimentação.');
+  const delimiter=[';',',','\t'].reduce((best,candidate)=>lines[0].split(candidate).length>lines[0].split(best).length?candidate:best,';');
+  const parseLine=line=>{const cells=[];let cell='',quoted=false;for(let i=0;i<line.length;i++){const char=line[i];if(char==='"'&&line[i+1]==='"'&&quoted){cell+='"';i++;}else if(char==='"')quoted=!quoted;else if(char===delimiter&&!quoted){cells.push(cell.trim());cell='';}else cell+=char;}cells.push(cell.trim());return cells;};
+  const header=parseLine(lines[0]).map(value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase());
+  const findIndex=patterns=>header.findIndex(value=>patterns.some(pattern=>pattern.test(value)));
+  const dateIndex=findIndex([/^data/,/date/]), descIndex=findIndex([/descricao/,/historico/,/detalhe/,/memo/,/name/,/lancamento/]);
+  const amountIndex=findIndex([/^valor(?:$|[^a-z])/, /^amount(?:$|[^a-z])/, /montante/]), creditIndex=findIndex([/credito/,/credit/,/entrada/]), debitIndex=findIndex([/debito/,/debit/,/saida/]);
+  const typeIndex=findIndex([/^tipo$/, /natureza/, /operacao/]);
+  const balanceIndex=findIndex([/saldo/,/balance/]);
+  if(dateIndex<0||descIndex<0||(amountIndex<0&&creditIndex<0&&debitIndex<0)) throw new Error('Não identifiquei colunas de data, descrição e valor no CSV.');
+  return lines.slice(1).map((line,index)=>{const cells=parseLine(line),date=normalizeStatementDate(cells[dateIndex]),description=cells[descIndex]||'Lançamento bancário';let amount=amountIndex>=0?parseMoneyText(cells[amountIndex]):0;if(amountIndex<0){const credit=parseMoneyText(cells[creditIndex]),debit=parseMoneyText(cells[debitIndex]);amount=credit?Math.abs(credit):-Math.abs(debit);}else if(/debito|debit|saida/i.test(header[amountIndex]))amount=-Math.abs(amount);if(typeIndex>=0&&/debito|debit|saida|pagamento|compra/i.test(cells[typeIndex]||''))amount=-Math.abs(amount);if(!date||!amount)return null;const kind=amount>0?'income':'expense',classification=categorizePersonalTransaction(description,kind),rawBalance=balanceIndex>=0?String(cells[balanceIndex]||'').trim():'';return {id:`csv:${date}:${description}:${amount}:${index}`.toLowerCase(),date,description,amount,kind:classification.kind,category:classification.category,source:'CSV',balance:rawBalance?parseMoneyText(rawBalance):null};}).filter(Boolean);
+}
+function parseOfxStatement(text) {
+  const transactions=[...String(text).matchAll(/<STMTTRN>([\s\S]*?)(?=<STMTTRN>|<\/BANKTRANLIST>|<\/STMTRS>|$)/gi)];
+  const parsed=transactions.map((match,index)=>{const block=match[1],read=tag=>((block.match(new RegExp(`<${tag}>([^\\r\\n<]+)`,'i'))||[])[1]||'').trim();const rawDate=read('DTPOSTED'),date=normalizeStatementDate(rawDate.slice(0,8)),amount=parseMoneyText(read('TRNAMT')),description=[read('NAME'),read('MEMO')].filter(Boolean).join(' · ')||read('FITID')||'Lançamento bancário';if(!date||!amount)return null;const classification=categorizePersonalTransaction(description,amount>0?'income':'expense');return {id:`ofx:${read('FITID')||`${date}:${amount}:${index}`}`,date,description,amount,kind:classification.kind,category:classification.category,source:'OFX',balance:null};}).filter(Boolean);
+  const balanceMatch=String(text).match(/<LEDGERBAL>[\s\S]*?<BALAMT>([^\r\n<]+)/i),dateMatch=String(text).match(/<LEDGERBAL>[\s\S]*?<DTASOF>([^\r\n<]+)/i);
+  if(parsed.length&&balanceMatch){parsed[parsed.length-1].balance=parseMoneyText(balanceMatch[1]);parsed[parsed.length-1].balanceDate=normalizeStatementDate(String(dateMatch?.[1]||'').slice(0,8))||parsed[parsed.length-1].date;}
+  return parsed;
+}
+async function importAlineStatement(file) {
+  const status=$('#alineImportStatus');
+  if(!file)return;
+  if(file.size>5*1024*1024){status.textContent='O arquivo excede o limite de 5 MB.';return;}
+  try {
+    const text=await file.text();
+    const parsed=/\.ofx$/i.test(file.name)||/<OFX/i.test(text)?parseOfxStatement(text):parseCsvStatement(text);
+    if(!parsed.length)throw new Error('Não encontrei lançamentos válidos neste extrato.');
+    if(parsed.length>5000)throw new Error('Este extrato tem mais de 5.000 lançamentos. Divida o arquivo por período.');
+    const personal=profile().personal||(profile().personal={transactions:[],importedAt:'',sourceFiles:[]});
+    const existing=new Set(personal.transactions.map(row=>row.id)); let added=0;
+    parsed.forEach(row=>{if(!existing.has(row.id)){personal.transactions.push(row);existing.add(row.id);added++;}});
+    personal.importedAt=new Date().toISOString();personal.sourceFiles=Array.isArray(personal.sourceFiles)?personal.sourceFiles:[];
+    personal.sourceFiles.push({name:file.name,importedAt:personal.importedAt,rows:parsed.length,added});
+    save();renderFinanceDashboard();status.textContent=`${added} lançamento${added===1?' importado':'s importados'} de ${file.name}.`;
+    $('#alineStatementFile').value='';
+  } catch(error) { status.textContent=error.message||'Não foi possível ler este extrato.'; }
 }
 
 function renderStructure() {
@@ -474,6 +661,10 @@ $$('[data-time]').forEach(input => input.addEventListener('input', () => { profi
 $$('[data-split]').forEach(input => input.addEventListener('input', () => { profile().splits[input.dataset.split] = num(input.value); save(); renderReceipts(); }));
 
 $('#mobileMenu').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
+$('#officeFinancePeriod').addEventListener('change', event => { financePeriods.oficina=event.target.value; renderFinanceDashboard(); });
+$('#divaFinancePeriod').addEventListener('change', event => { financePeriods.diva=event.target.value; renderFinanceDashboard(); });
+$('#alineFinancePeriod').addEventListener('change', event => { financePeriods.aline=event.target.value; renderFinanceDashboard(); });
+$('#alineStatementFile').addEventListener('change', event => importAlineStatement(event.target.files?.[0]));
 $('#exportBtn').addEventListener('click', () => window.print());
 $('#addOfferBtn').addEventListener('click', () => openOfferModal());
 $('#closeOfferModal').addEventListener('click', closeOfferModal);
