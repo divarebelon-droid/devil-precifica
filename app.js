@@ -441,7 +441,7 @@ function renderFinanceDashboard() {
   const tableHeaders=$$('#financeTableBody').length?$('#financeTableBody').closest('table').querySelectorAll('thead th'):[];if(tableHeaders[2])tableHeaders[2].textContent='Despesas operacionais confirmadas';if(tableHeaders[3])tableHeaders[3].textContent='Não identificadas';
   $('#financeProLabore').textContent = onlyMonth ? (selectedReconciled ? money(selectedBreakdown.proLabore) : '—') : money(totalProlabore);
   $('#financeSetAside').textContent = onlyMonth ? (selectedReconciled ? money(selectedBreakdown.tax + selectedBreakdown.investmentTransfer) : '—') : money(totalTax + totalInvestment);
-  $('#financeUnidentified').textContent = onlyMonth ? (data.monthlyUnidentifiedExpenses[monthIndex] == null ? '—' : money(data.monthlyUnidentifiedExpenses[monthIndex])) : money(totalUnidentified);
+  const unidentifiedMetric = $('#financeUnidentified'); if (unidentifiedMetric) unidentifiedMetric.textContent = onlyMonth ? (data.monthlyUnidentifiedExpenses[monthIndex] == null ? '—' : money(data.monthlyUnidentifiedExpenses[monthIndex])) : money(totalUnidentified);
   $('#financeSetAsideDetail').textContent = onlyMonth ? (selectedBreakdown ? `${money(selectedBreakdown.tax)} em impostos · ${money(selectedBreakdown.investmentTransfer)} para investimento` : 'Detalhamento não disponível neste mês') : 'Soma dos valores detalhados disponíveis';
   const currentBalance=data.december?.currentBalance;
   $('#financeCashBalance').textContent = Number.isFinite(currentBalance)&&(!onlyMonth||monthIndex===11) ? money(currentBalance) : '—';
