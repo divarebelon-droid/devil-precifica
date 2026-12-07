@@ -41,20 +41,20 @@ body {
 .cloud-mark {
   display: grid;
   place-items: center;
-  overflow: hidden;
-  background: #151516;
-  border: 1px solid #4a4a4d;
-  box-shadow: 0 0 34px rgba(255,255,255,.075), inset 0 1px rgba(255,255,255,.09);
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
-.brand-mark { padding: 3px; }
-.cloud-mark { padding: 7px; }
+.brand-mark,
+.cloud-mark { padding: 0; }
 .brand-mark img,
 .cloud-mark img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: grayscale(1) invert(1);
+  filter: grayscale(1) contrast(12) invert(1);
   mix-blend-mode: screen;
 }
 

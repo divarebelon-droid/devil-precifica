@@ -20,8 +20,10 @@ html[data-theme="light"] body {
 }
 html[data-theme="light"] .app-shell::before { background: radial-gradient(ellipse at 78% 12%,rgba(60,70,80,.035),transparent 42%); }
 html[data-theme="light"] .sidebar { background: rgba(250,250,251,.96); border-color: #d8dade; box-shadow: 10px 0 35px rgba(30,35,40,.06); }
-html[data-theme="light"] .brand-mark { background: #f1f2f3; border-color: #d5d7da; box-shadow: 0 6px 22px rgba(30,35,40,.08); }
-html[data-theme="light"] .brand-mark img { filter: grayscale(1) brightness(.28); mix-blend-mode: multiply; }
+html[data-theme="light"] .brand-mark,
+html[data-theme="light"] .cloud-mark { background: transparent; border-color: transparent; box-shadow: none; }
+html[data-theme="light"] .brand-mark img,
+html[data-theme="light"] .cloud-mark img { filter: grayscale(1) contrast(12); mix-blend-mode: multiply; }
 html[data-theme="light"] .business-switch { background: #e9eaec; border-color: #d5d7da; }
 html[data-theme="light"] .business-btn.active { background: #fff; color: #25272b; box-shadow: 0 2px 8px rgba(30,35,40,.1); }
 html[data-theme="light"] .business-dot.oficina,
