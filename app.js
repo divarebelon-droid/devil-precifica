@@ -271,7 +271,9 @@ function renderDashboard() {
   }
   score = Math.min(100, score);
   $('#healthScore').textContent = score;
-  $('#healthRing').style.background = `conic-gradient(var(--accent) ${score * 3.6}deg,#23232c 0)`;
+  const health = score < 50 ? '#ff5964' : score < 80 ? '#ffd166' : '#54e3c2';
+  $('#healthRing').dataset.health = score < 50 ? 'critical' : score < 80 ? 'attention' : 'healthy';
+  $('#healthRing').style.background = `conic-gradient(${health} ${score * 3.6}deg,#303034 0)`;
 
   const decision = $('#decisionContent');
   if (m.fixed === 0) decision.innerHTML = `<span class="status-pill neutral">Comece pela estrutura</span><h4>Preencha seus custos para descobrir o preço mínimo sustentável.</h4><button class="text-btn" data-go="estrutura">Configurar estrutura →</button>`;
@@ -485,7 +487,7 @@ function renderFinanceDashboard() {
     { label:'Despesas operacionais confirmadas',value:expensesForDonut.operatingExpenses,color:'expense' },{label:'Não identificadas',value:expensesForDonut.unidentified||0,color:'unknown'},{label:'Impostos',value:expensesForDonut.tax,color:'tax'},{label:'Investimentos',value:expensesForDonut.investmentTransfer,color:'invest'},{label:'Pró-labore',value:expensesForDonut.proLabore,color:'prolabore'},{label:'Distribuição de lucro · Santander',value:expensesForDonut.profitDistribution||0,color:'cyan'}
   ] : [{label:'Despesas operacionais confirmadas',value:knownExpenses,color:'expense'},{label:'Não identificadas nos meses conciliados',value:totalUnidentified,color:'unknown'},{label:'Impostos · meses conciliados',value:totalTax,color:'tax'},{label:'Investimentos · meses conciliados',value:totalInvestment,color:'invest'},{label:'Pró-labore · meses conciliados',value:totalProlabore,color:'prolabore'},{label:'Distribuição de lucro · Santander',value:totalProfitDistribution,color:'cyan'}];
   const denominator = Math.max(1, distribution.reduce((sum,item)=>sum+item.value,0));
-  let accum=0; const stops=distribution.map(item=>{const start=accum;accum+=item.value/denominator*100;return `${item.color==='expense'?'var(--danger)':item.color==='tax'?'var(--gold)':item.color==='invest'?'var(--accent)':item.color==='unknown'?'var(--muted)':'var(--cyan)'} ${start}% ${accum}%`;}).join(',');
+  let accum=0; const stops=distribution.map(item=>{const start=accum;accum+=item.value/denominator*100;const color=item.color==='expense'?'#ff6674':item.color==='tax'?'#ffd166':item.color==='invest'?'#8174e8':item.color==='unknown'?'#8796a5':item.color==='prolabore'?'#35d8c1':'#55b9ec';return `${color} ${start}% ${accum}%`;}).join(',');
   $('#financeDonut').style.background = `conic-gradient(${stops})`;
   $('#financeBreakdown').innerHTML = distribution.map(item=>`<div><i class="${item.color}"></i><span>${item.label}</span><strong>${money(item.value)}</strong></div>`).join('');
   $('#financeTableBody').innerHTML = indices.map(index=>{const b=data.monthlyBreakdown[index], revenue=data.monthlyRevenue[index], result=data.monthlyNetResult[index];const reconciled=auditedMonths.includes(index);return `<tr class="${index===monthIndex?'current-month':''}"><th scope="row">${financeMonthsPt[index]}${index===11?' · parcial':''}</th><td>${money(revenue)}</td><td>${reconciled?money(data.monthlyExpenses[index]):'—'}</td><td>${data.monthlyUnidentifiedExpenses[index]==null?'—':money(data.monthlyUnidentifiedExpenses[index])}</td><td>${b?money(b.tax):'—'}</td><td>${b?money(b.investmentTransfer):'—'}</td><td>${b?money(b.proLabore):'—'}</td><td>${reconciled?money(result):'—'}</td><td><span class="finance-status ${index===11?'partial':reconciled?'confirmed':'pending'}">${index===11?'Parcial · 06/12':reconciled?'Asaas conciliado':'Pendente de conciliação'}</span></td></tr>`;}).join('');
