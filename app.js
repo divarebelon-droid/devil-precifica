@@ -54,6 +54,7 @@ window.APP_STAGE = 'estado';
 let saveTimer;
 let cloudSaveTimer;
 let googleCredential = '';
+let financeRefreshTimer = 0;
 const pendingCloudRequests = new Map();
 const CLOUD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwwIzg_N2tu2sqRwfAdMW6g2hV_bE-c5xEVK-vZNOPyLTVl-hfBsySI5J2mpqs6AECQ/exec';
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -70,7 +71,7 @@ function save() {
   if (!googleCredential) return;
   el.style.opacity = '1'; el.textContent = 'Salvando...';
   clearTimeout(cloudSaveTimer);
-  cloudSaveTimer = setTimeout(() => cloudRequest('save', JSON.stringify(state)), 500);
+  cloudSaveTimer = setTimeout(() => { cloudSaveTimer = 0; cloudRequest('save', JSON.stringify(state)); }, 500);
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => { el.style.opacity = '.55'; }, 1800);
 }
@@ -126,14 +127,41 @@ window.addEventListener('message', event => {
         $('#cloudStatus').textContent = 'Sincronizado com Google';
       }
       hydrateInputs(); setBusiness(state.activeBusiness || 'oficina'); setView(state.activeView || 'dashboard'); renderAll();
+      startFinanceAutoRefresh();
     } catch {
       $('#loginError').textContent = 'Os dados salvos não puderam ser carregados.';
     }
   } else if (result.action === 'save') {
     const el = $('#saveState'); el.textContent = 'Salvo'; el.style.opacity = '.55';
     $('#cloudStatus').textContent = 'Sincronizado com Google';
+  } else if (result.action === 'refreshFinance') {
+    try {
+      const loaded = result.data ? JSON.parse(result.data) : null;
+      if (!loaded?.profiles?.oficina) throw new Error('Snapshot financeiro inválido');
+      ['oficina', 'diva'].forEach(key => {
+        const current = state.profiles[key], incoming = loaded.profiles[key];
+        if (!current || !incoming) return;
+        const isSynced = item => item.auto && /^(sheet:|asaas:)/.test(String(item.externalId || item.id || ''));
+        const serverAuto = (incoming.receipts || []).filter(isSynced);
+        const preserved = (current.receipts || []).filter(item => !isSynced(item));
+        current.receipts = preserved.concat(serverAuto);
+      });
+      state.externalSync = loaded.externalSync || state.externalSync;
+      if (state.activeView === 'dashboard' || state.activeView === 'financeiro') renderAll();
+      $('#cloudStatus').textContent = `Planilha atualizada ${new Date(result.updatedAt || Date.now()).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
+    } catch {
+      $('#cloudStatus').textContent = 'Falha ao atualizar os dados financeiros';
+    }
   }
 });
+
+function startFinanceAutoRefresh() {
+  if (financeRefreshTimer) clearInterval(financeRefreshTimer);
+  financeRefreshTimer = setInterval(() => {
+    if (!googleCredential || document.hidden || !['dashboard', 'financeiro'].includes(state.activeView) || cloudSaveTimer || pendingCloudRequests.size) return;
+    cloudRequest('refreshFinance');
+  }, 120000);
+}
 
 function calculate(p = profile()) {
   const c = p.config;
