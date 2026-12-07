@@ -157,14 +157,14 @@ body {
 .finance-status.confirmed { color: #54e3c2; background: rgba(84,227,194,.12); }
 .finance-status.partial { color: #ffd166; background: rgba(255,209,102,.13); }
 .finance-status.pending { color: #70bfe9; background: rgba(112,191,233,.11); }
-.finance-table:not(.finance-detail-table) tbody td:nth-child(2) { color: #55d8cf; }
-.finance-table:not(.finance-detail-table) tbody td:nth-child(3) { color: #ff8490; }
-.finance-table:not(.finance-detail-table) tbody td:nth-child(4) { color: #9daaba; }
-.finance-table:not(.finance-detail-table) tbody td:nth-child(5) { color: #ffd166; }
-.finance-table:not(.finance-detail-table) tbody td:nth-child(6) { color: #a396ff; }
-.finance-table:not(.finance-detail-table) tbody td:nth-child(7) { color: #53d9c0; }
-.finance-table:not(.finance-detail-table) tbody td:nth-child(8) { color: #8bd7ed; }
-.finance-table:not(.finance-detail-table) tbody td.negative { color: #ff5964 !important; }
+#financeTableBody td:nth-child(1) { color: #55d8cf; }
+#financeTableBody td:nth-child(2) { color: #ff8490; }
+#financeTableBody td:nth-child(3) { color: #9daaba; }
+#financeTableBody td:nth-child(4) { color: #ffd166; }
+#financeTableBody td:nth-child(5) { color: #a396ff; }
+#financeTableBody td:nth-child(6) { color: #53d9c0; }
+#financeTableBody td:nth-child(7) { color: #8bd7ed; }
+#financeTableBody td.negative { color: #ff5964 !important; }
 .personal-month-bars i.expense,
 .personal-expense-legend i { background: #ff5964; }
 
