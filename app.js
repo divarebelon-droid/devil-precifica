@@ -200,7 +200,7 @@ function setView(view) {
   $$('.view').forEach(el => el.classList.toggle('active', el.id === `view-${view}`));
   $$('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.view === view));
   const active = $(`.nav-item[data-view="${view}"]`);
-  $('#pageTitle').textContent = active ? active.textContent.trim().replace(/^[^\wÃ€-Ã¿]+/, '') : 'VisÃ£o geral';
+  $('#pageTitle').textContent = active ? active.textContent.trim().replace(/^[^\p{L}\p{N}_]+/u, ''): 'VisÃ£o geral';
   $('#sidebar').classList.remove('open');
   save();
 }
