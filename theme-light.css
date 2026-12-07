@@ -1,0 +1,120 @@
+:root[data-theme="light"] {
+  --bg: #f3f4f5;
+  --surface: #ffffff;
+  --surface-2: #e8eaed;
+  --line: #d7d9dd;
+  --text: #25272b;
+  --muted: #696d74;
+  --accent: #42464d;
+  --accent-2: #777c84;
+  --cyan: #22ad9e;
+  --gold: #c18a19;
+  --danger: #d64e5c;
+  --ok: #168c68;
+  color-scheme: light;
+}
+
+html[data-theme="light"] body {
+  color: var(--text);
+  background: radial-gradient(ellipse at 80% 0%, rgba(70,80,90,.08), transparent 40%), linear-gradient(145deg,#f6f7f8,#eceef0 58%,#f5f6f7);
+}
+html[data-theme="light"] .app-shell::before { background: radial-gradient(ellipse at 78% 12%,rgba(60,70,80,.035),transparent 42%); }
+html[data-theme="light"] .sidebar { background: rgba(250,250,251,.96); border-color: #d8dade; box-shadow: 10px 0 35px rgba(30,35,40,.06); }
+html[data-theme="light"] .brand-mark { background: #f1f2f3; border-color: #d5d7da; box-shadow: 0 6px 22px rgba(30,35,40,.08); }
+html[data-theme="light"] .business-switch { background: #e9eaec; border-color: #d5d7da; }
+html[data-theme="light"] .business-btn.active { background: #fff; color: #25272b; box-shadow: 0 2px 8px rgba(30,35,40,.1); }
+html[data-theme="light"] .business-dot.oficina,
+html[data-theme="light"] .business-dot.diva { background: #29b7a6; box-shadow: 0 0 8px rgba(41,183,166,.25); }
+html[data-theme="light"] .nav-item { color: #5e6269; }
+html[data-theme="light"] .nav-item:hover,
+html[data-theme="light"] .nav-item.active { background: #e6e8eb; color: #202226; }
+html[data-theme="light"] .nav-item.active { box-shadow: inset 3px 0 #42464d; }
+html[data-theme="light"] .topbar { background: rgba(248,249,250,.9); border-color: #d8dade; }
+html[data-theme="light"] .metric-card,
+html[data-theme="light"] .panel,
+html[data-theme="light"] .offer-card,
+html[data-theme="light"] .client-row,
+html[data-theme="light"] .receipt-row {
+  background: rgba(255,255,255,.92);
+  color: var(--text);
+  border-color: #d8dade;
+  box-shadow: 0 10px 30px rgba(35,40,45,.055), inset 0 1px rgba(255,255,255,.8);
+}
+html[data-theme="light"] .metric-card.primary { background: linear-gradient(145deg,#fff,#eef1f2 82%); border-color: #cfd4d7; }
+html[data-theme="light"] .metric-card.primary strong,
+html[data-theme="light"] .hour-values div:last-child strong,
+html[data-theme="light"] .offer-prices div:nth-child(2) strong { color: #228d82; }
+html[data-theme="light"] .metric-card small { color: #6b7077; }
+html[data-theme="light"] .section-num { border-color: #c9cdd1; color: #4d5359; }
+html[data-theme="light"] .decision-content,
+html[data-theme="light"] .summary-row,
+html[data-theme="light"] .hour-values,
+html[data-theme="light"] .offer-card-head,
+html[data-theme="light"] .offer-actions,
+html[data-theme="light"] .client-row,
+html[data-theme="light"] .receipt-row { border-color: #d9dbde; }
+html[data-theme="light"] .status-pill.neutral { background: #e7e9eb; color: #51565d; }
+html[data-theme="light"] .allocation-bar,
+html[data-theme="light"] .capacity-track { background: #e2e4e7; }
+html[data-theme="light"] .capacity-track span { background: linear-gradient(90deg,#27b9a6,#54c6d5); }
+html[data-theme="light"] .allocation-legend .invest,
+html[data-theme="light"] .split-inputs .invest { background: #4e78c8; }
+html[data-theme="light"] .allocation-legend .prolabore,
+html[data-theme="light"] .split-inputs .prolabore { background: #2ab9a7; }
+html[data-theme="light"] .allocation-legend .cash,
+html[data-theme="light"] .split-inputs .cash { background: #e0b64b; }
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea,
+html[data-theme="light"] .money-input,
+html[data-theme="light"] .percent-input,
+html[data-theme="light"] .unit-input,
+html[data-theme="light"] .time-tags label,
+html[data-theme="light"] .mix-row { background: #fff; border-color: #cfd2d6; color: #25272b; }
+html[data-theme="light"] .money-input input,
+html[data-theme="light"] .percent-input input,
+html[data-theme="light"] .unit-input input { background: transparent; color: #25272b; }
+html[data-theme="light"] .form-panel label,
+html[data-theme="light"] .time-tags label span { color: #363a40; }
+html[data-theme="light"] .form-panel label>span,
+html[data-theme="light"] .small-note,
+html[data-theme="light"] .section-intro>p,
+html[data-theme="light"] .metric-card span,
+html[data-theme="light"] .summary-row span,
+html[data-theme="light"] .finance-month,
+html[data-theme="light"] .finance-breakdown span { color: #666b72; }
+html[data-theme="light"] .insight { background: #eaf5f3; border-color: #31ad9e; color: #334a48; }
+html[data-theme="light"] .offer-prices div:nth-child(2) { background: #eaf5f3; }
+html[data-theme="light"] .offer-meta span { background: #eceef0; color: #5d6269; }
+html[data-theme="light"] .mix-results div,
+html[data-theme="light"] .receipt-totals div { background: #fff; }
+html[data-theme="light"] .mix-results,
+html[data-theme="light"] .receipt-totals { background: #d7dade; border-color: #d7dade; }
+html[data-theme="light"] .modal { background: #fff; border-color: #d2d5d9; color: #25272b; box-shadow: 0 28px 80px rgba(30,35,40,.18); }
+html[data-theme="light"] .modal-backdrop { background: rgba(31,35,40,.38); }
+html[data-theme="light"] .toast { background: #fff; border-color: #d5d7da; color: #25272b; box-shadow: 0 8px 26px rgba(30,35,40,.12); }
+html[data-theme="light"] .ghost-btn { color: #30343a; border-color: #cdd0d4; }
+html[data-theme="light"] .ghost-btn:hover { background: #eceef0; border-color: #aeb3b9; }
+html[data-theme="light"] .empty-state { border-color: #c8ccd0; color: #656a71; }
+html[data-theme="light"] .empty-state h3 { color: #34383e; }
+html[data-theme="light"] .finance-source-note { background: linear-gradient(105deg,#f0f3f5,#edf7f5); border-color: #d3dadd; }
+html[data-theme="light"] .finance-source-note p { color: #555c63; }
+html[data-theme="light"] .finance-period-control { background: rgba(255,255,255,.9); border-color: #d7dade; }
+html[data-theme="light"] .finance-bar-track { background: #e1e3e6; }
+html[data-theme="light"] .finance-donut:before { background: #fff; }
+html[data-theme="light"] .finance-table th,
+html[data-theme="light"] .finance-table td { border-color: #e0e2e5; }
+html[data-theme="light"] .finance-status.pending { background: #edf4fa; }
+html[data-theme="light"] .statement-summary>div { background: #fff; border-color: #d8dade; }
+html[data-theme="light"] .statement-reference { background: #f0f3f5; }
+html[data-theme="light"] .statement-table select { background: #fff; color: #25272b; }
+html[data-theme="light"] .business-dot.aline { background: #29b7a6; box-shadow: 0 0 9px rgba(41,183,166,.3); }
+
+.theme-switch { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; padding: 3px; border: 1px solid #414145; border-radius: 999px; background: #171719; }
+.theme-switch button { min-height: 31px; padding: 0 13px; border: 0; border-radius: 999px; background: transparent; color: #b6b6ba; font-size: .72rem; font-weight: 750; transition: background .18s ease,color .18s ease,box-shadow .18s ease; }
+.theme-switch button[aria-pressed="true"] { background: #e3e3e5; color: #242426; box-shadow: 0 2px 8px rgba(0,0,0,.22); }
+.theme-switch button:focus-visible { outline: 2px solid #54e3c2; outline-offset: 2px; }
+html[data-theme="light"] .theme-switch { background: #e6e8ea; border-color: #d0d3d6; }
+html[data-theme="light"] .theme-switch button { color: #555b62; }
+html[data-theme="light"] .theme-switch button[aria-pressed="true"] { background: #fff; color: #202328; box-shadow: 0 2px 7px rgba(30,35,40,.15); }
+@media(max-width:600px) { .theme-switch { margin-left:auto; } .theme-switch button { padding:0 10px; } .save-state { display:none; } }
