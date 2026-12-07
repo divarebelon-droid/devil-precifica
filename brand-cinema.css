@@ -157,6 +157,15 @@ body {
 .finance-status.confirmed { color: #54e3c2; background: rgba(84,227,194,.12); }
 .finance-status.partial { color: #ffd166; background: rgba(255,209,102,.13); }
 .finance-status.pending { color: #70bfe9; background: rgba(112,191,233,.11); }
+.allocation-bar .invest,
+.allocation-legend .invest,
+.split-inputs .invest { background: #5e8fe8 !important; }
+.allocation-bar .prolabore,
+.allocation-legend .prolabore,
+.split-inputs .prolabore { background: #41d8c3 !important; }
+.allocation-bar .cash,
+.allocation-legend .cash,
+.split-inputs .cash { background: #f2bf4c !important; }
 #financeTableBody td:nth-child(1) { color: #55d8cf; }
 #financeTableBody td:nth-child(2) { color: #ff8490; }
 #financeTableBody td:nth-child(3) { color: #9daaba; }
