@@ -138,6 +138,36 @@ body {
 .cloud-card small { color: #929296; }
 #loginError { color: #f0a2a2; }
 
+/* Contrastes coloridos ficam reservados aos sinais financeiros e gráficos. */
+.health-ring[data-health="critical"] { --health-color: #ff5964; }
+.health-ring[data-health="attention"] { --health-color: #ffd166; }
+.health-ring[data-health="healthy"] { --health-color: #54e3c2; }
+.health-ring { color: var(--health-color, #54e3c2); }
+.finance-bar-track i,
+.finance-month-bars i:not(.expense) {
+  background: linear-gradient(90deg, #35d8c1, #51c8e8) !important;
+  box-shadow: 0 0 13px rgba(53,216,193,.18);
+}
+.finance-bar-row:nth-child(3n + 2) .finance-bar-track i { background: linear-gradient(90deg,#45cfc7,#68d9b5) !important; }
+.finance-bar-row:nth-child(3n) .finance-bar-track i { background: linear-gradient(90deg,#55b9ec,#8174e8) !important; }
+.finance-donut { filter: drop-shadow(0 0 18px rgba(74,199,221,.08)); }
+.finance-breakdown i.invest { background: #8174e8 !important; }
+.finance-breakdown .prolabore { background: #39d2c5 !important; }
+.finance-table .current-month { background: rgba(71,198,218,.09) !important; }
+.finance-status.confirmed { color: #54e3c2; background: rgba(84,227,194,.12); }
+.finance-status.partial { color: #ffd166; background: rgba(255,209,102,.13); }
+.finance-status.pending { color: #70bfe9; background: rgba(112,191,233,.11); }
+.finance-table:not(.finance-detail-table) tbody td:nth-child(2) { color: #55d8cf; }
+.finance-table:not(.finance-detail-table) tbody td:nth-child(3) { color: #ff8490; }
+.finance-table:not(.finance-detail-table) tbody td:nth-child(4) { color: #9daaba; }
+.finance-table:not(.finance-detail-table) tbody td:nth-child(5) { color: #ffd166; }
+.finance-table:not(.finance-detail-table) tbody td:nth-child(6) { color: #a396ff; }
+.finance-table:not(.finance-detail-table) tbody td:nth-child(7) { color: #53d9c0; }
+.finance-table:not(.finance-detail-table) tbody td:nth-child(8) { color: #8bd7ed; }
+.finance-table:not(.finance-detail-table) tbody td.negative { color: #ff5964 !important; }
+.personal-month-bars i.expense,
+.personal-expense-legend i { background: #ff5964; }
+
 @keyframes devil-precifica-orbit {
   from { transform: translate3d(-2.5%, -1.5%, 0) scale(.98); }
   to { transform: translate3d(2.5%, 1.5%, 0) scale(1.02); }
