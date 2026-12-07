@@ -49,7 +49,7 @@
 .business-btn.personal{grid-column:1/-1}
 .business-btn.personal{border-color:rgba(83,215,199,.2)}
 .business-dot.aline{background:var(--cyan);box-shadow:0 0 12px rgba(83,215,199,.45)}
-.app-shell.is-personal .nav-item:not([data-view="financeiro"]){display:none}
+.app-shell.is-personal .nav-item:not([data-view="financeiro"]):not([data-view="pagamentos"]){display:none}
 .finance-period-control{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
 .finance-period-control>label:first-child{font-size:.75rem;font-weight:700;color:var(--text)}
 .finance-period-control>span{font-size:.72rem;color:var(--muted)}

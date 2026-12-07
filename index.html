@@ -25,12 +25,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261206-8">
+  <link rel="stylesheet" href="styles.css?v=20261207-9">
   <link rel="stylesheet" href="allocation-styles.css">
-  <link rel="stylesheet" href="brand-cinema.css?v=20261207-4">
-  <link rel="stylesheet" href="finance-dashboard.css?v=20261206-6">
-  <link rel="stylesheet" href="theme-light.css?v=20261207-2">
-  <link rel="stylesheet" href="distribution-colors.css?v=20261207-1">
+  <link rel="stylesheet" href="brand-cinema.css?v=20261207-9">
+  <link rel="stylesheet" href="finance-dashboard.css?v=20261207-9">
+  <link rel="stylesheet" href="payments-calendar.css?v=20261207-9">
+  <link rel="stylesheet" href="theme-light.css?v=20261207-9">
+  <link rel="stylesheet" href="distribution-colors.css?v=20261207-9">
 </head>
 <body>
   <main id="cloudApp">
@@ -60,6 +61,7 @@
       <nav class="nav" aria-label="Navegação principal">
         <button class="nav-item active" data-view="dashboard"><span>⌂</span>Visão geral</button>
         <button class="nav-item" data-view="financeiro"><span>▤</span>Saúde financeira</button>
+        <button class="nav-item" data-view="pagamentos"><span>▦</span>Pagamentos e contas</button>
         <button class="nav-item" data-view="estrutura"><span>◇</span>Estrutura</button>
         <button class="nav-item" data-view="tempo"><span>◷</span>Tempo e capacidade</button>
         <button class="nav-item" data-view="ofertas"><span>▦</span>Ofertas</button>
@@ -249,6 +251,39 @@
         </div>
       </section>
 
+      <section class="view" id="view-pagamentos">
+        <div class="section-intro payment-intro">
+          <div><p class="kicker">AGENDA FINANCEIRA</p><h2>Pagamentos no tempo certo.</h2></div>
+          <p>Organize os vencimentos deste perfil. Ao salvar, o compromisso também é criado ou atualizado no Google Agenda.</p>
+        </div>
+        <article class="panel payment-calendar-panel">
+          <div class="payment-calendar-toolbar">
+            <div class="payment-month-control">
+              <button class="icon-btn" id="paymentPrevMonth" type="button" aria-label="Mês anterior">‹</button>
+              <h3 id="paymentMonthLabel"></h3>
+              <button class="icon-btn" id="paymentNextMonth" type="button" aria-label="Próximo mês">›</button>
+            </div>
+            <div class="payment-toolbar-actions">
+              <button class="ghost-btn" id="paymentTodayBtn" type="button">Hoje</button>
+              <button class="primary-btn" id="addPaymentBtn" type="button">+ Novo pagamento</button>
+            </div>
+          </div>
+          <div class="payment-calendar-grid payment-weekdays" aria-hidden="true">
+            <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span>
+          </div>
+          <div class="payment-calendar-grid" id="paymentCalendarGrid" role="grid" aria-label="Calendário de pagamentos"></div>
+          <div class="payment-calendar-footer">
+            <span class="payment-google-status"><i></i><span id="paymentGoogleStatus">Pagamentos sincronizados com Google Agenda</span></span>
+            <span id="paymentMonthSummary"></span>
+          </div>
+        </article>
+        <article class="panel payment-list-panel">
+          <div class="panel-title"><div><span class="section-num">01</span><h3>Vencimentos do mês</h3></div><span id="paymentListCount" class="finance-updated">0 pagamentos</span></div>
+          <div id="paymentList" class="payment-list"></div>
+          <div class="empty-state" id="paymentEmpty"><div>▦</div><h3>Nenhum pagamento neste mês</h3><p>Adicione um vencimento pelo botão ou clicando em um dia do calendário.</p></div>
+        </article>
+      </section>
+
       <section class="view" id="view-estrutura">
         <div class="section-intro"><div><p class="kicker">BASE FINANCEIRA</p><h2>Quanto custa manter esta empresa viva?</h2></div><p>Separe o que paga a operação, o que remunera você e o que prepara o próximo nível.</p></div>
         <div class="two-col">
@@ -412,9 +447,28 @@
   </div>
 
   <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="paymentModal" aria-hidden="true">
+    <section class="modal payment-modal" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+      <button class="modal-close" id="closePaymentModal" type="button" aria-label="Fechar">×</button>
+      <p class="kicker">AGENDA FINANCEIRA</p>
+      <h2 id="paymentModalTitle">Adicionar pagamento</h2>
+      <form id="paymentForm" class="payment-form">
+        <input type="hidden" name="id">
+        <label>O que precisa pagar?<input required name="title" maxlength="100" placeholder="Ex.: Internet, ferramenta, imposto"></label>
+        <div class="form-grid two">
+          <label>Data de vencimento<input required name="date" type="date"></label>
+          <label>Valor (opcional)<div class="money-input"><b>R$</b><input name="amount" type="number" min="0" step="0.01" placeholder="0,00"></div></label>
+        </div>
+        <label>Observações (opcional)<textarea name="notes" rows="3" maxlength="500" placeholder="Conta, forma de pagamento ou lembrete"></textarea></label>
+        <p class="payment-modal-note">O evento será adicionado ao Google Agenda como compromisso de dia inteiro, com lembrete um dia antes.</p>
+        <div class="payment-form-actions"><button class="ghost-btn" id="cancelPaymentBtn" type="button">Cancelar</button><button class="primary-btn" type="submit">Salvar pagamento</button></div>
+      </form>
+    </section>
+  </div>
   <iframe id="cloudTransport" name="cloudTransport" hidden title="Sincronização segura"></iframe>
   <script>window.addEventListener('error',function(e){var el=document.getElementById('loginError');if(el)el.textContent='Falha ao iniciar: '+e.message;});</script>
-  <script src="app.js?v=20261207-6" onload="window.APP_LOADED=true" onerror="document.getElementById('loginError').textContent='Falha ao baixar o sistema.'"></script>
+  <script src="payments-calendar.js?v=20261207-1"></script>
+  <script src="app.js?v=20261207-9" onload="window.APP_LOADED=true" onerror="document.getElementById('loginError').textContent='Falha ao baixar o sistema.'"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </body>
 </html>

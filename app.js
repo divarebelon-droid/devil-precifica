@@ -36,7 +36,7 @@ function profileDefaults(type) {
     },
     time: { atendimento: 0, reunioes: 0, conteudo: 0, administrativo: 0 },
     splits: { invest: 30, prolabore: 30, cash: 40 },
-    offers: structuredClone(offerSeeds[type] || []), clients: [], receipts: [],
+    offers: structuredClone(offerSeeds[type] || []), clients: [], receipts: [], payments: [],
     ...(type === 'aline' ? { personal: { transactions: [], importedAt: '', sourceFiles: [] } } : {})
   };
 }
@@ -126,6 +126,7 @@ window.addEventListener('message', event => {
   if (!fromTransport && !trustedOrigin && !opaqueOrigin) return;
   if (result.action && result.action !== pendingAction) return;
   pendingCloudRequests.delete(result.requestId);
+  if (window.DEVILPaymentCalendar?.handleCloudResult(result)) return;
   if (!result.ok) {
     $('#loginError').textContent = result.error || 'Não foi possível acessar seus dados.';
     return;
@@ -136,6 +137,10 @@ window.addEventListener('message', event => {
       if (!loaded?.profiles?.oficina || !loaded?.profiles?.diva) throw new Error('Dados inválidos');
       state = loaded;
       if (!state.profiles.aline) state.profiles.aline = profileDefaults('aline');
+      ['oficina', 'diva', 'aline'].forEach(key => {
+        if (!state.profiles[key]) state.profiles[key] = profileDefaults(key);
+        if (!Array.isArray(state.profiles[key].payments)) state.profiles[key].payments = [];
+      });
       if (!state.profiles.aline.personal) state.profiles.aline.personal = { transactions: [], importedAt: '', sourceFiles: [] };
       document.body.classList.add('authenticated');
       const sync = loaded.externalSync;
@@ -215,7 +220,7 @@ function offerPrices(offer, metrics = calculate()) {
 }
 
 function setView(view) {
-  if (state.activeBusiness === 'aline' && view !== 'financeiro') view = 'financeiro';
+  if (state.activeBusiness === 'aline' && !['financeiro', 'pagamentos'].includes(view)) view = 'financeiro';
   state.activeView = view;
   $$('.view').forEach(el => el.classList.toggle('active', el.id === `view-${view}`));
   $$('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.view === view));
@@ -768,7 +773,7 @@ function renderReceipts() {
   renderDashboard();
 }
 
-function renderAll() { renderStructure(); renderTime(); renderOffers(); renderClients(); renderReceipts(); renderDashboard(); renderFinanceDashboard(); }
+function renderAll() { renderStructure(); renderTime(); renderOffers(); renderClients(); renderReceipts(); renderDashboard(); renderFinanceDashboard(); window.DEVILPaymentCalendar?.render(); }
 
 function openOfferModal(id = '') {
   const form = $('#offerForm'); form.reset();
@@ -880,6 +885,19 @@ $('#receiptForm').addEventListener('submit', event => {
 $('#mixRows').addEventListener('input', event => { if(!event.target.matches('[data-mix]'))return; const offer=profile().offers.find(o=>o.id===event.target.dataset.mix); if(offer){offer.mix=num(event.target.value);save();renderOffers();} });
 
 $('#receiptForm').elements.date.value = new Date().toISOString().slice(0,10);
+window.DEVILPaymentCalendar?.configure({
+  getState: () => state,
+  getProfile: profile,
+  getBusiness: () => state.activeBusiness,
+  save,
+  saveNow: () => { if (cloudSaveTimer) { clearTimeout(cloudSaveTimer); cloudSaveTimer = 0; } return cloudRequest('save', JSON.stringify(state)); },
+  cloudRequest,
+  getCredential: () => googleCredential,
+  toast,
+  money,
+  escapeHtml,
+  formatDate
+});
 setBusiness(state.activeBusiness || 'oficina');
 setView(state.activeView || 'dashboard');
 
