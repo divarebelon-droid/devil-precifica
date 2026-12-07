@@ -63,6 +63,26 @@ const num = value => Math.max(0, Number(value) || 0);
 const money = value => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 2 }).format(Number(value) || 0);
 const wholeMoney = money;
 const pct = value => `${(Number(value) || 0).toFixed(1).replace('.', ',')}%`;
+const THEME_STORAGE_KEY = 'devil_precifica_theme';
+
+function setTheme(theme, persist = true) {
+  const selected = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = selected;
+  document.documentElement.style.colorScheme = selected;
+  const themeColor = $('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = selected === 'light' ? '#f3f4f5' : '#0b0b0e';
+  $$('[data-theme-choice]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.themeChoice === selected));
+  });
+  if (persist) {
+    try { localStorage.setItem(THEME_STORAGE_KEY, selected); } catch (_) {}
+  }
+}
+
+try { setTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'dark', false); } catch (_) { setTheme('dark', false); }
+window.addEventListener('storage', event => {
+  if (event.key === THEME_STORAGE_KEY) setTheme(event.newValue || 'dark', false);
+});
 
 function profile() { return state.profiles[state.activeBusiness]; }
 
@@ -794,6 +814,7 @@ function formatDate(value) { if(!value) return ''; return new Intl.DateTimeForma
 function toast(message) { const el=$('#toast'); el.textContent=message; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2200); }
 
 document.addEventListener('click', event => {
+  const theme = event.target.closest('[data-theme-choice]'); if(theme) setTheme(theme.dataset.themeChoice);
   const nav = event.target.closest('[data-view]'); if(nav) setView(nav.dataset.view);
   const go = event.target.closest('[data-go]'); if(go) setView(go.dataset.go);
   const business = event.target.closest('[data-business]'); if(business) setBusiness(business.dataset.business);
