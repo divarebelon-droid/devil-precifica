@@ -525,7 +525,7 @@ function parseCsvStatement(text) {
   const parseLine=line=>{const cells=[];let cell='',quoted=false;for(let i=0;i<line.length;i++){const char=line[i];if(char==='"'&&line[i+1]==='"'&&quoted){cell+='"';i++;}else if(char==='"')quoted=!quoted;else if(char===delimiter&&!quoted){cells.push(cell.trim());cell='';}else cell+=char;}cells.push(cell.trim());return cells;};
   const header=parseLine(lines[0]).map(value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase());
   const findIndex=patterns=>header.findIndex(value=>patterns.some(pattern=>pattern.test(value)));
-  const dateIndex=findIndex([/^data/,/date/]), descIndex=findIndex([/descricao/,/historico/,/detalhe/,/memo/,/name/,/lancamento/]);
+  const dateIndex=findIndex([/^data/,/date/]), descIndex=findIndex([/descricao/,/description/,/historico/,/detalhe/,/memo/,/name/,/lancamento/]);
   const amountIndex=findIndex([/^valor(?:$|[^a-z])/, /^amount(?:$|[^a-z])/, /montante/]), creditIndex=findIndex([/credito/,/credit/,/entrada/]), debitIndex=findIndex([/debito/,/debit/,/saida/]);
   const typeIndex=findIndex([/^tipo$/, /natureza/, /operacao/]);
   const balanceIndex=findIndex([/saldo/,/balance/]);
@@ -579,7 +579,7 @@ function classifyCompanyTransaction(description, amount, business) {
     const matches=(profile().clients||[]).filter(client=>{const name=normalizedFinanceText(client.name).trim();return name.length>2&&text.includes(name);});
     return matches.length===1?'revenue':'pending';
   }
-  if (/openai|chatgpt|claude|clickup|adobe|canva|google workspace|eb|ebanx|fernanda|karina|contabilidade|software|assinatura/.test(text)) return 'operating';
+  if (/openai|chatgpt|claude|clickup|adobe|canva|google workspace|ebanx|fernanda|karina|contabilidade|software|assinatura/.test(text)) return 'operating';
   return 'pending';
 }
 function companyTransactions(business) {
@@ -613,7 +613,7 @@ function renderCompanyStatementPanel(business) {
   const total=category=>rows.filter(row=>row.category===category).reduce((sum,row)=>sum+Math.abs(Number(row.amount)||0),0);
   const revenue=rows.filter(row=>row.category==='revenue').reduce((sum,row)=>sum+Number(row.amount||0),0), expenses=total('operating'), adSpend=total('ad_this_business'), open=rows.filter(row=>['pending','ad_pending'].includes(row.category)).reduce((sum,row)=>sum+Math.abs(Number(row.amount)||0),0);
   const taxes=total('tax');
-  summary.innerHTML=[['Receitas identificadas',money(revenue)],['Despesas operacionais',money(expenses)],['Anúncios deste negócio',money(adSpend)],['Resultado após anúncios',money(revenue-expenses-adSpend)],['Impostos separados',money(taxes)],['A revisar',money(open)]].map(([label,value])=>`<div><span>${label}</span><strong>${value}</strong></div>`).join('');
+  summary.innerHTML=[['Receitas identificadas',money(revenue)],['Despesas operacionais',money(expenses)],['Anúncios deste negócio',money(adSpend)],['Resultado estimado · pré-impostos',money(revenue-expenses-adSpend)],['Impostos separados',money(taxes)],['A revisar',money(open)]].map(([label,value])=>`<div><span>${label}</span><strong>${value}</strong></div>`).join('');
   const selectedName=business==='oficina'?'Oficina':'Diva Rebel';
   status.textContent=profileData.statementImport.importedAt?`Último arquivo processado ${new Date(profileData.statementImport.importedAt).toLocaleString('pt-BR')}. Dados separados do painel ${selectedName}.`:`CSV ou OFX · até 5 MB por arquivo; até 5.000 lançamentos.`;
   body.innerHTML=rows.slice(0,300).map(row=>`<tr><td>${formatDate(row.date)}</td><td>${escapeHtml(row.description)}</td><td><select data-company-statement-class data-business="${business}" data-row-id="${escapeHtml(row.id)}" aria-label="Classificação do lançamento"><option value="pending">${companyStatementKinds.pending}</option>${Object.entries(companyStatementKinds).filter(([key])=>key!=='pending').map(([key,label])=>`<option value="${key}" ${row.category===key?'selected':''}>${label}</option>`).join('')}</select></td><td class="${row.amount<0?'negative':''}">${money(row.amount)}</td></tr>`).join('')||'<tr class="statement-empty"><td colspan="4">Carregue um extrato CSV ou OFX para revisar os lançamentos deste painel.</td></tr>';
