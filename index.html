@@ -1,12 +1,9 @@
-Warning: truncated output (original token count: 10300)
-Total output lines: 422
-
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Central privada de precificaÃ§Ã£o, rentabilidade e separaÃ§Ã£o financeira.">
+  <meta name="description" content="Central privada de precificação, rentabilidade e separação financeira.">
   <meta name="theme-color" content="#0b0b0e">
   <title>DEVIL Precifica</title>
   <style>
@@ -40,7 +37,7 @@ Total output lines: 422
     <section class="cloud-card">
       <div class="cloud-mark"><img src="https://divarebelon-droid.github.io/devil-mapa/devil-conteudos/assets/icon-512.png?v=20261108-brand-v1" alt="Logotipo Diva Rebel"></div>
       <h1>DEVIL Precifica</h1>
-      <p>Seu sistema privado de precificaÃ§Ã£o, carteira e separaÃ§Ã£o financeira, sincronizado entre seus aparelhos.</p>
+      <p>Seu sistema privado de precificação, carteira e separação financeira, sincronizado entre seus aparelhos.</p>
       <div id="g_id_onload" data-client_id="418679513067-ag4f55qi3majrmlbo5a5p9l7b65jqj9f.apps.googleusercontent.com" data-callback="handleCredentialResponse" data-auto_prompt="false"></div>
       <div id="googleLogin" class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline" data-text="continue_with" data-size="large" data-logo_alignment="left"></div>
       <div id="loginError" role="alert"></div>
@@ -60,28 +57,28 @@ Total output lines: 422
         <button class="business-btn personal" data-business="aline"><span class="business-dot aline"></span>Aline Lima</button>
       </div>
 
-      <nav class="nav" aria-label="NavegaÃ§Ã£o principal">
-        <button class="nav-item active" data-view="dashboard"><span>âŒ‚</span>VisÃ£o geral</button>
-        <button class="nav-item" data-view="financeiro"><span>â–¤</span>SaÃºde financeira</button>
-        <button class="nav-item" data-view="estrutura"><span>â—‡</span>Estrutura</button>
-        <button class="nav-item" data-view="tempo"><span>â—·</span>Tempo e capacidade</button>
-        <button class="nav-item" data-view="ofertas"><span>â–¦</span>Ofertas</button>
-        <button class="nav-item" data-view="clientes"><span>â—Ž</span><span id="navClients">Clientes</span></button>
-        <button class="nav-item" data-view="recebimentos"><span>â†—</span>Recebimentos</button>
+      <nav class="nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span>Visão geral</button>
+        <button class="nav-item" data-view="financeiro"><span>▤</span>Saúde financeira</button>
+        <button class="nav-item" data-view="estrutura"><span>◇</span>Estrutura</button>
+        <button class="nav-item" data-view="tempo"><span>◷</span>Tempo e capacidade</button>
+        <button class="nav-item" data-view="ofertas"><span>▦</span>Ofertas</button>
+        <button class="nav-item" data-view="clientes"><span>◎</span><span id="navClients">Clientes</span></button>
+        <button class="nav-item" data-view="recebimentos"><span>↗</span>Recebimentos</button>
       </nav>
 
       <div class="sidebar-bottom">
         <div class="privacy-note" id="cloudStatus"><span></span>Sincronizado com Google</div>
-        <button class="ghost-btn full" id="exportBtn">Exportar relatÃ³rio em PDF</button>
+        <button class="ghost-btn full" id="exportBtn">Exportar relatório em PDF</button>
       </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">â˜°</button>
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
         <div>
           <p class="eyebrow" id="businessLabel">OFICINA DIVA REBEL</p>
-          <h1 id="pageTitle">VisÃ£o geral</h1>
+          <h1 id="pageTitle">Visão geral</h1>
         </div>
         <div class="theme-switch" role="group" aria-label="Tema da interface">
           <button type="button" data-theme-choice="dark" aria-pressed="true">Dark</button>
@@ -93,84 +90,251 @@ Total output lines: 422
       <section class="view active" id="view-dashboard">
         <div class="dashboard-head">
           <div>
-            <p class="kicker">SEU NEGÃ“CIO, EM NÃšMEROS</p>
-            <h2>O preÃ§o certo comeÃ§a<br>na estrutura certa.</h2>
+            <p class="kicker">SEU NEGÓCIO, EM NÚMEROS</p>
+            <h2>O preço certo começa<br>na estrutura certa.</h2>
           </div>
-          <div class="health-ring" id="healthRing" aria-label="SaÃºde da precificaÃ§Ã£o">
-            <div><strong id="healthScore">0</strong><span>/100</span><small>saÃºde</small></div>
+          <div class="health-ring" id="healthRing" aria-label="Saúde da precificação">
+            <div><strong id="healthScore">0</strong><span>/100</span><small>saúde</small></div>
           </div>
         </div>
 
         <div class="metric-grid">
-          <article class="metric-card primary"><span>PreÃ§o/hora saudÃ¡vel</span><strong id="dashPriceHour">R$ 0,00</strong><small>inclui impostos, margem e proteÃ§Ã£o</small></article>
-          <article class="metric-card"><span>Faturamento necessÃ¡rio</span><strong id="dashRevenue">R$ 0</strong><small>meta mÃ­nima mensal</small></article>
-          <article class="metric-card"><span>Capacidade produtiva</span><strong id="dashCapacity">0h</strong><small>horas reais disponÃ­veis no mÃªs</small></article>
-          <article class="metric-card"><span>Margem da carteira</span><strong id="dashPortfolioMargin">â€”</strong><small>com clientes cadastrados</small></article>
+          <article class="metric-card primary"><span>Preço/hora saudável</span><strong id="dashPriceHour">R$ 0,00</strong><small>inclui impostos, margem e proteção</small></article>
+          <article class="metric-card"><span>Faturamento necessário</span><strong id="dashRevenue">R$ 0</strong><small>meta mínima mensal</small></article>
+          <article class="metric-card"><span>Capacidade produtiva</span><strong id="dashCapacity">0h</strong><small>horas reais disponíveis no mês</small></article>
+          <article class="metric-card"><span>Margem da carteira</span><strong id="dashPortfolioMargin">—</strong><small>com clientes cadastrados</small></article>
         </div>
 
         <div class="dashboard-grid">
           <article class="panel next-action">
-            <div class="panel-title"><div><span class="section-num">01</span><h3>PrÃ³xima decisÃ£o</h3></div></div>
+            <div class="panel-title"><div><span class="section-num">01</span><h3>Próxima decisão</h3></div></div>
             <div class="decision-content" id="decisionContent">
               <span class="status-pill neutral">Comece pela estrutura</span>
-              <h4>Preencha seus custos para descobrir o preÃ§o mÃ­nimo sustentÃ¡vel.</h4>
-              <button class="text-btn" data-go="estrutura">Configurar estrutura â†’</button>
+              <h4>Preencha seus custos para descobrir o preço mínimo sustentável.</h4>
+              <button class="text-btn" data-go="estrutura">Configurar estrutura →</button>
             </div>
           </article>
 
           <article class="panel allocation-panel">
-            <div class="panel-title"><div><span class="section-num">02</span><h3>Regra de distribuiÃ§Ã£o</h3></div><button class="text-btn" data-go="recebimentos">Editar</button></div>
-            <div class="allocation-bar" aria-label="DistribuiÃ§Ã£o 30 30 40"><span class="invest" id="barInvest" style="width:30%"></span><span class="prolabore" id="barProlabore" style="width:30%"></span><span class="cash" id="barCash" style="width:40%"></span></div>
+            <div class="panel-title"><div><span class="section-num">02</span><h3>Regra de distribuição</h3></div><button class="text-btn" data-go="recebimentos">Editar</button></div>
+            <div class="allocation-bar" aria-label="Distribuição 30 30 40"><span class="invest" id="barInvest" style="width:30%"></span><span class="prolabore" id="barProlabore" style="width:30%"></span><span class="cash" id="barCash" style="width:40%"></span></div>
             <div class="allocation-legend">
               <div><i class="invest"></i><span>Investimento</span><strong id="legendInvest">30%</strong></div>
-              <div><i class="prolabore"></i><span>PrÃ³-labore</span><strong id="legendProlabore">30%</strong></div>
+              <div><i class="prolabore"></i><span>Pró-labore</span><strong id="legendProlabore">30%</strong></div>
               <div><i class="cash"></i><span>Caixa</span><strong id="legendCash">40%</strong></div>
             </div>
-            <p class="small-note">A distribuiÃ§Ã£o acontece sobre o valor lÃ­quido, depois de imposto e custo direto.</p>
+            <p class="small-note">A distribuição acontece sobre o valor líquido, depois de imposto e custo direto.</p>
           </article>
         </div>
 
         <article class="panel portfolio-summary">
-          <div class="panel-title"><div><span class="section-num">03</span><h3 id="portfolioTitle">Carteira atual</h3></div><button class="text-btn" data-go="clientes">Gerenciar â†’</button></div>
+          <div class="panel-title"><div><span class="section-num">03</span><h3 id="portfolioTitle">Carteira atual</h3></div><button class="text-btn" data-go="clientes">Gerenciar →</button></div>
           <div class="summary-row">
             <div><span id="activeClientsLabel">Clientes ativos</span><strong id="summaryClients">0</strong></div>
             <div><span>Receita mensal</span><strong id="summaryClientRevenue">R$ 0</strong></div>
-            <div><span>Horas consumidas</span><strong id="summaryClientHours">0h</stro…5300 tokens truncated…hare" value="25"><b>%</b></div></label>
+            <div><span>Horas consumidas</span><strong id="summaryClientHours">0h</strong></div>
+            <div><span>Capacidade livre</span><strong id="summaryFreeCapacity">0h</strong></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="view-financeiro">
+        <div id="financeOfficeDashboard">
+        <div class="finance-period-control"><label for="officeFinancePeriod">Período</label><select id="officeFinancePeriod" class="finance-period-select"><option value="2026">Ano de 2026</option></select><span>Valores conforme a conciliação disponível.</span></div>
+        <div class="section-intro finance-intro">
+          <div><p class="kicker">PAINEL FINANCEIRO &#183; OFICINA</p><h2>O que entrou e saiu da empresa.</h2></div>
+          <p>Oficina &#183; julho, agosto, setembro e dezembro reclassificados com base no extrato Asaas. Dezembro parcial at&eacute; 06/12/2026.</p>
+        </div>
+        <div class="finance-source-note" role="note"><span>i</span><p>Este painel mostra somente a Oficina. Julho, agosto, setembro e dezembro foram conciliados pelo extrato Asaas: retiradas ao Santander aparecem como distribuição de lucro; Mercado Pago como reserva fiscal/investimento; Nubank como pró-labore; valores pessoais e itens sem finalidade confirmada ficam separados. O Pix de R$ 2.000 de Antônio Bastos de Castro foi presente familiar e não é receita da empresa. A planilha histórica ainda difere do extrato nas saídas de julho (+R$ 157,30 na planilha), agosto (+R$ 175,95 no Asaas) e setembro (+R$ 408,48 no Asaas); essas diferenças não foram tratadas como despesas confirmadas. Os demais meses mantêm os registros anteriores e não entram nesta reclassificação.</p></div>
+        <section class="panel statement-import-panel" id="oficinaStatementPanel" aria-labelledby="oficinaStatementTitle">
+          <div class="panel-title"><div><span class="section-num">+</span><h3 id="oficinaStatementTitle">Conciliar extrato da Oficina</h3></div><label class="statement-upload" for="oficinaStatementFile">Carregar extrato</label><input id="oficinaStatementFile" type="file" accept=".csv,.ofx,text/csv,application/x-ofx" hidden></div>
+          <p class="small-note">O arquivo original &eacute; lido neste navegador e n&atilde;o &eacute; enviado. Os lan&ccedil;amentos ficam separados no perfil Oficina; sugest&otilde;es n&atilde;o confirmadas permanecem para revis&atilde;o.</p>
+          <div class="statement-import-status" id="oficinaStatementStatus" role="status">CSV ou OFX &middot; at&eacute; 5 MB por arquivo</div>
+          <div class="statement-reference" id="oficinaAdsReference"></div>
+          <div class="statement-summary" id="oficinaStatementSummary"></div>
+          <div class="finance-table-wrap"><table class="finance-table statement-table"><thead><tr><th>Data</th><th>Descri&ccedil;&atilde;o</th><th>Classifica&ccedil;&atilde;o</th><th>Valor</th></tr></thead><tbody id="oficinaStatementRows"></tbody></table></div>
+        </section>
+        <div class="metric-grid finance-metrics">
+          <article class="metric-card primary"><span>Receitas recebidas &#183; dez at&eacute; agora</span><strong id="financeRevenue">R$ 0,00</strong><small>Conferido no controle de caixa</small></article>
+          <article class="metric-card"><span>Despesas operacionais &#183; dez</span><strong id="financeExpenses">R$ 0,00</strong><small>Sem imposto nem transfer&ecirc;ncia para investimento</small></article>
+          <article class="metric-card"><span>Resultado operacional &#183; dez</span><strong id="financeResult">R$ 0,00</strong><small>Receita menos despesas operacionais</small></article>
+          <article class="metric-card"><span>Pr&oacute;-labore &#183; dez</span><strong id="financeProLabore">R$ 0,00</strong><small>Transferido para sua conta Nubank</small></article>
+          <article class="metric-card"><span>Separado no m&ecirc;s</span><strong id="financeSetAside">R$ 0,00</strong><small id="financeSetAsideDetail">Impostos e investimentos</small></article>
+          <article class="metric-card"><span>Sem identifica&ccedil;&atilde;o</span><strong id="financeUnidentified">R$ 0,00</strong><small>Separado; fora das despesas confirmadas</small></article>
+        </div>
+        <div class="finance-grid">
+          <article class="panel finance-chart-panel">
+            <div class="panel-title"><div><span class="section-num">01</span><h3>Receita registrada por m&ecirc;s</h3></div><span class="finance-period">2026</span></div>
+            <div id="financeChart" class="finance-chart" role="img" aria-label="Gr&aacute;fico de receitas mensais registradas em 2026"></div>
+            <div class="finance-legend"><span><i></i>Receita registrada</span><span class="finance-legend-empty">Sem concilia&ccedil;&atilde;o</span></div>
+          </article>
+          <article class="panel finance-cash-panel">
+            <div class="panel-title"><div><span class="section-num">02</span><h3>Distribui&ccedil;&atilde;o de dezembro</h3></div></div>
+            <div class="finance-donut" id="financeDonut"><div><strong id="financeCashBalance">R$ 0,00</strong><small>saldo atual informado</small></div></div>
+            <div class="finance-breakdown" id="financeBreakdown"></div>
+            <p class="small-note">Saldo consultado no Asaas em 06/12/2026. Pode incluir movimenta&ccedil;&otilde;es fora do per&iacute;odo do relat&oacute;rio.</p>
+          </article>
+        </div>
+        <article class="panel finance-table-panel">
+          <div class="panel-title"><div><span class="section-num">03</span><h3>Resumo mensal</h3></div><span class="finance-updated">06 dez 2026</span></div>
+          <div class="finance-table-wrap"><table class="finance-table"><thead><tr><th>M&ecirc;s</th><th>Receitas</th><th>Despesas operacionais confirmadas</th><th>N&atilde;o identificadas</th><th>Reserva fiscal</th><th>Investimento</th><th>Pr&oacute;-labore</th><th>Resultado operacional*</th><th>Fonte</th></tr></thead><tbody id="financeTableBody"></tbody></table></div>
+          <p class="small-note">* Resultado operacional antes dos itens sem identificação. Julho, agosto, setembro e dezembro foram reclassificados pelo extrato Asaas; demais meses conservam o registro histórico.</p>
+        </article>
+        <article class="panel finance-table-panel finance-expense-detail-panel">
+          <div class="panel-title"><div><span class="section-num">04</span><h3>Movimentos conciliados por tipo</h3></div><span class="finance-updated">Jul&ndash;dez 2026</span></div>
+          <div class="finance-table-wrap"><table class="finance-table finance-detail-table"><thead><tr><th>Per&iacute;odo</th><th>Despesa</th><th>Valor</th><th>Detalhe</th></tr></thead><tbody id="financeExpenseDetailBody"></tbody></table></div>
+          <p class="small-note">Cargas para o cart&atilde;o Asaas s&atilde;o transfer&ecirc;ncias internas; s&oacute; as compras efetivas no cart&atilde;o entram como despesa. O extrato pode identificar a compra como transa&ccedil;&atilde;o do cart&atilde;o, sem informar a loja.</p>
+        </article>
+        </div>
+
+        <div id="financeDivaDashboard" hidden>
+          <div class="finance-period-control"><label for="divaFinancePeriod">Período</label><select id="divaFinancePeriod" class="finance-period-select"><option value="2026">Ano de 2026</option></select><span>Vendas e anúncios registrados por período.</span></div>
+          <div class="section-intro finance-intro">
+            <div><p class="kicker">PAINEL FINANCEIRO &#183; DIVA REBEL</p><h2>Reuni&atilde;o Garantida, vendas e an&uacute;ncios.</h2></div>
+            <p>Dados da aba DIVA REBEL e da aba Alunas Pagas; cobran&ccedil;as conferidas no Payment Link do Asaas.</p>
+          </div>
+          <div class="finance-source-note" role="note"><span>i</span><p>Este painel &eacute; separado da Oficina. A planilha registra 3 alunas pagas e R$ 143,70 em vendas nominais. O Asaas mostra R$ 145,68 processados: dois Pix recebidos (R$ 95,80) e um cart&atilde;o confirmado (R$ 49,88). A diferen&ccedil;a de R$ 1,98 est&aacute; destacada para confer&ecirc;ncia, sem presumir que seja tarifa.</p></div>
+          <section class="panel statement-import-panel" id="divaStatementPanel" aria-labelledby="divaStatementTitle">
+            <div class="panel-title"><div><span class="section-num">+</span><h3 id="divaStatementTitle">Conciliar extrato da Diva Rebel</h3></div><label class="statement-upload" for="divaStatementFile">Carregar extrato</label><input id="divaStatementFile" type="file" accept=".csv,.ofx,text/csv,application/x-ofx" hidden></div>
+          <p class="small-note">O arquivo original &eacute; lido neste navegador e n&atilde;o &eacute; enviado. Os lan&ccedil;amentos ficam separados no perfil Diva Rebel; sugest&otilde;es n&atilde;o confirmadas permanecem para revis&atilde;o.</p>
+            <div class="statement-import-status" id="divaStatementStatus" role="status">CSV ou OFX &middot; at&eacute; 5 MB por arquivo</div>
+            <div class="statement-reference" id="divaAdsReference"></div>
+            <div class="statement-summary" id="divaStatementSummary"></div>
+            <div class="finance-table-wrap"><table class="finance-table statement-table"><thead><tr><th>Data</th><th>Descri&ccedil;&atilde;o</th><th>Classifica&ccedil;&atilde;o</th><th>Valor</th></tr></thead><tbody id="divaStatementRows"></tbody></table></div>
+          </section>
+          <div class="metric-grid finance-metrics finance-diva-metrics">
+            <article class="metric-card primary"><span>Vendas nominais registradas</span><strong id="divaCourseRevenue">R$ 143,70</strong><small>3 alunas pagas &#183; R$ 47,90 cada</small></article>
+            <article class="metric-card"><span>Processado no Asaas</span><strong id="divaAsaasGross">R$ 145,68</strong><small>2 Pix recebidos + 1 cart&atilde;o confirmado</small></article>
+            <article class="metric-card"><span>Diferen&ccedil;a a conferir</span><strong id="divaPaymentDifference">R$ 1,98</strong><small>Valor do cart&atilde;o acima do nominal da planilha</small></article>
+            <article class="metric-card"><span>An&uacute;ncios registrados</span><strong id="divaAdSpend">R$ 539,48</strong><small>Investimento listado de jul a dez</small></article>
+            <article class="metric-card"><span>Pre&ccedil;o atual no Asaas</span><strong id="divaCurrentPrice">R$ 58,90</strong><small>Payment Link ativo conferido</small></article>
+          </div>
+          <div class="finance-grid">
+            <article class="panel finance-chart-panel">
+              <div class="panel-title"><div><span class="section-num">01</span><h3>Investimento em an&uacute;ncios</h3></div><span class="finance-period">2026</span></div>
+              <div id="divaAdsChart" class="finance-chart" role="img" aria-label="Investimento mensal em anúncios da Diva Rebel"></div>
+              <div class="finance-legend"><span><i></i>Investimento registrado</span><span class="finance-legend-empty">Vendas conforme a planilha de anúncios</span></div>
+            </article>
+            <article class="panel finance-cash-panel">
+              <div class="panel-title"><div><span class="section-num">02</span><h3>Origem e rastreamento</h3></div></div>
+              <div class="finance-attribution"><strong>UTM das compras</strong><span>N&atilde;o registrada nas linhas atuais de Alunas Pagas</span></div>
+              <div class="finance-attribution"><strong>Resultado atribu&iacute;do pela planilha de an&uacute;ncios</strong><span>3 vendas &#183; R$ 143,70 em out/nov</span></div>
+              <p class="small-note">A planilha mostra o resultado mensal, mas n&atilde;o permite identificar com seguran&ccedil;a qual criativo ou an&uacute;ncio originou cada compra.</p>
+            </article>
+          </div>
+          <article class="panel finance-table-panel">
+            <div class="panel-title"><div><span class="section-num">03</span><h3>Vendas e investimento por m&ecirc;s</h3></div><span class="finance-updated">Fonte: DIVA REBEL</span></div>
+            <div class="finance-table-wrap"><table class="finance-table"><thead><tr><th>M&ecirc;s</th><th>Investimento em an&uacute;ncios</th><th>Vendas no relat&oacute;rio</th><th>Receita nominal atribu&iacute;da</th><th>ROAS calculado</th></tr></thead><tbody id="divaAdsTableBody"></tbody></table></div>
+          </article>
+        </div>
+        <div id="financeAlineDashboard" hidden>
+          <div class="section-intro finance-intro">
+            <div><p class="kicker">FINANÇAS PESSOAIS · ALINE LIMA</p><h2>Seu dinheiro, mês a mês.</h2></div>
+            <p>Importe o extrato da sua conta pessoal para ver entradas, despesas e para onde o dinheiro está indo.</p>
+          </div>
+          <div class="finance-period-control"><label for="alineFinancePeriod">Período</label><select id="alineFinancePeriod" class="finance-period-select"><option value="all">Todo o histórico</option></select><label class="statement-upload" for="alineStatementFile">Carregar extrato</label><input id="alineStatementFile" type="file" accept=".csv,.ofx,text/csv,application/x-ofx" hidden><span id="alineImportStatus">CSV ou OFX · lido neste navegador</span></div>
+          <div class="finance-source-note" role="note"><span>i</span><p>O extrato é lido neste navegador. Para manter seu histórico entre aparelhos, os lançamentos interpretados são salvos no perfil privado Aline Lima. Transferências entre suas contas ficam separadas das receitas e despesas quando identificadas.</p></div>
+          <div class="metric-grid finance-metrics personal-metrics">
+            <article class="metric-card primary"><span>Entradas</span><strong id="alineIncome">R$ 0,00</strong><small>No período selecionado</small></article>
+            <article class="metric-card"><span>Despesas</span><strong id="alineExpenses">R$ 0,00</strong><small>No período selecionado</small></article>
+            <article class="metric-card"><span>Saldo líquido</span><strong id="alineNet">R$ 0,00</strong><small>Entradas menos despesas</small></article>
+            <article class="metric-card"><span>Maior categoria</span><strong id="alineTopCategory">—</strong><small id="alineTopCategoryValue">Sem lançamentos</small></article>
+            <article class="metric-card"><span>Saldo no extrato</span><strong id="alineStatementBalance">—</strong><small id="alineBalanceDate">Não informado pelo arquivo</small></article>
+          </div>
+          <div class="finance-grid">
+            <article class="panel finance-chart-panel"><div class="panel-title"><div><span class="section-num">01</span><h3>Movimentação mensal</h3></div></div><div id="alineMonthlyChart" class="finance-chart" role="img" aria-label="Entradas e despesas pessoais por mês"></div><div class="finance-legend"><span><i></i>Entradas</span><span class="personal-expense-legend"><i></i>Despesas</span></div></article>
+            <article class="panel finance-cash-panel"><div class="panel-title"><div><span class="section-num">02</span><h3>Despesas por categoria</h3></div></div><div id="alineCategoryChart" class="finance-chart"></div></article>
+          </div>
+          <article class="panel finance-table-panel"><div class="panel-title"><div><span class="section-num">03</span><h3>Lançamentos do período</h3></div><span class="finance-updated" id="alineTransactionCount">0 lançamentos</span></div><div class="finance-table-wrap"><table class="finance-table personal-transactions"><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Tipo</th><th>Valor</th></tr></thead><tbody id="alineTransactionTable"></tbody></table></div><p class="small-note" id="alineEmptyState">Carregue um extrato CSV ou OFX para montar seu histórico pessoal.</p></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-estrutura">
+        <div class="section-intro"><div><p class="kicker">BASE FINANCEIRA</p><h2>Quanto custa manter esta empresa viva?</h2></div><p>Separe o que paga a operação, o que remunera você e o que prepara o próximo nível.</p></div>
+        <div class="two-col">
+          <article class="panel form-panel">
+            <div class="panel-title"><div><span class="section-num">01</span><h3>Remuneração da dona</h3></div></div>
+            <div class="form-grid two">
+              <label>Pró-labore desejado <span>Quanto você precisa retirar por mês</span><div class="money-input"><b>R$</b><input type="number" min="0" step="0.01" data-field="prolabore" placeholder="0"></div></label>
+              <label>Salário de reposição <span>Quanto custaria alguém no seu lugar</span><div class="money-input"><b>R$</b><input type="number" min="0" step="0.01" data-field="replacementSalary" placeholder="0"></div></label>
+            </div>
+            <label class="toggle-row"><input type="checkbox" data-field="includeReplacement"><span class="toggle"></span><span><strong>Incluir reposição no preço</strong><small>Use quando estiver se preparando para delegar sua função.</small></span></label>
+          </article>
+
+          <article class="panel form-panel">
+            <div class="panel-title"><div><span class="section-num">02</span><h3>Custos mensais</h3></div></div>
+            <div class="form-grid two">
+              <label>Ferramentas <div class="money-input"><b>R$</b><input type="number" min="0" step="0.01" data-field="tools" placeholder="0"></div></label>
+              <label>Contabilidade e taxas fixas <div class="money-input"><b>R$</b><input type="number" min="0" step="0.01" data-field="accounting" placeholder="0"></div></label>
+              <label>Infraestrutura <div class="money-input"><b>R$</b><input type="number" min="0" step="0.01" data-field="infrastructure" placeholder="0"></div></label>
+              <label>Outros custos fixos <div class="money-input"><b>R$</b><input type="number" min="0" step="0.01" data-field="otherFixed" placeholder="0"></div></label>
+              <label>Equipe e freelancers atuais <div class="money-input"><b>R$</b><input type="number" min="0" step="0.01" data-field="currentTeam" placeholder="0"></div></label>
+              <label>Contratações planejadas <div class="money-input"><b>R$</b><input type="number" min="0" step="0.01" data-field="futureTeam" placeholder="0"></div></label>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel form-panel">
+          <div class="panel-title"><div><span class="section-num">03</span><h3>Proteção, lucro e imposto</h3></div></div>
+          <div class="form-grid four">
+            <label>Imposto sobre faturamento <div class="percent-input"><input type="number" min="0" max="60" step="0.1" data-field="taxRate" placeholder="0"><b>%</b></div></label>
+            <label>Margem de lucro desejada <div class="percent-input"><input type="number" min="0" max="60" step="1" data-field="profitMargin" value="15"><b>%</b></div></label>
+            <label>Reserva de proteção <div class="percent-input"><input type="number" min="0" max="60" step="1" data-field="safetyReserve" value="10"><b>%</b></div></label>
+            <label>Folga para imprevistos <div class="percent-input"><input type="number" min="0" max="50" step="1" data-field="riskBuffer" value="10"><b>%</b></div></label>
+          </div>
+          <div class="formula-result">
+            <div><span>Custo estrutural mensal</span><strong id="structuralCost">R$ 0</strong></div>
+            <div><span>Receita mínima sustentável</span><strong id="minimumRevenue">R$ 0</strong></div>
+            <p id="structureExplanation">Preencha os valores acima para ver a composição.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="view-tempo">
+        <div class="section-intro"><div><p class="kicker">CAPACIDADE REAL</p><h2>Seu mês não tem 160 horas vendáveis.</h2></div><p>O sistema desconta pausas, gestão e comercial antes de calcular o valor da sua hora.</p></div>
+        <div class="two-col">
+          <article class="panel form-panel">
+            <div class="panel-title"><div><span class="section-num">01</span><h3>Rotina desejada</h3></div></div>
+            <div class="form-grid two">
+              <label>Horas por dia <div class="unit-input"><input type="number" min="1" max="16" step="0.5" data-field="hoursDay" value="8"><b>h</b></div></label>
+              <label>Dias por semana <div class="unit-input"><input type="number" min="1" max="7" step="1" data-field="daysWeek" value="5"><b>dias</b></div></label>
+              <label>Produtividade real <span>Tempo realmente aproveitável</span><div class="percent-input"><input type="number" min="20" max="100" step="5" data-field="productivity" value="70"><b>%</b></div></label>
+              <label>Tempo para gestão e comercial <span>Dentro das horas produtivas</span><div class="percent-input"><input type="number" min="0" max="80" step="5" data-field="adminShare" value="25"><b>%</b></div></label>
             </div>
           </article>
           <article class="panel capacity-visual">
-            <div class="panel-title"><div><span class="section-num">02</span><h3>Seu mÃªs possÃ­vel</h3></div></div>
+            <div class="panel-title"><div><span class="section-num">02</span><h3>Seu mês possível</h3></div></div>
             <div class="capacity-big"><strong id="productiveHours">0h</strong><span>produtivas para entregar</span></div>
             <div class="capacity-track"><span id="deliveryTrack"></span></div>
-            <div class="capacity-labels"><span><i></i>Entrega <b id="deliveryHours">0h</b></span><span><i></i>GestÃ£o e comercial <b id="adminHours">0h</b></span></div>
-            <div class="hour-values"><div><span>Custo/hora</span><strong id="costHour">R$ 0,00</strong></div><div><span>PreÃ§o/hora saudÃ¡vel</span><strong id="healthyHour">R$ 0,00</strong></div></div>
+            <div class="capacity-labels"><span><i></i>Entrega <b id="deliveryHours">0h</b></span><span><i></i>Gestão e comercial <b id="adminHours">0h</b></span></div>
+            <div class="hour-values"><div><span>Custo/hora</span><strong id="costHour">R$ 0,00</strong></div><div><span>Preço/hora saudável</span><strong id="healthyHour">R$ 0,00</strong></div></div>
           </article>
         </div>
         <article class="panel form-panel">
           <div class="panel-title"><div><span class="section-num">03</span><h3>Onde seu tempo vai embora?</h3></div></div>
           <div class="time-tags" id="timeTags">
-            <label><span>Atendimento</span><input type="number" min="0" data-time="atendimento" placeholder="0"><b>h/mÃªs</b></label>
-            <label><span>ReuniÃµes</span><input type="number" min="0" data-time="reunioes" placeholder="0"><b>h/mÃªs</b></label>
-            <label><span>ConteÃºdo prÃ³prio</span><input type="number" min="0" data-time="conteudo" placeholder="0"><b>h/mÃªs</b></label>
-            <label><span>Administrativo</span><input type="number" min="0" data-time="administrativo" placeholder="0"><b>h/mÃªs</b></label>
+            <label><span>Atendimento</span><input type="number" min="0" data-time="atendimento" placeholder="0"><b>h/mês</b></label>
+            <label><span>Reuniões</span><input type="number" min="0" data-time="reunioes" placeholder="0"><b>h/mês</b></label>
+            <label><span>Conteúdo próprio</span><input type="number" min="0" data-time="conteudo" placeholder="0"><b>h/mês</b></label>
+            <label><span>Administrativo</span><input type="number" min="0" data-time="administrativo" placeholder="0"><b>h/mês</b></label>
           </div>
-          <p class="insight" id="timeInsight">Registre o tempo invisÃ­vel para nÃ£o cobrar apenas pela execuÃ§Ã£o.</p>
+          <p class="insight" id="timeInsight">Registre o tempo invisível para não cobrar apenas pela execução.</p>
         </article>
       </section>
 
       <section class="view" id="view-ofertas">
-        <div class="section-intro"><div><p class="kicker">CONSTRUTOR DE OFERTAS</p><h2>PreÃ§o mÃ­nimo, saudÃ¡vel e estratÃ©gico.</h2></div><p>Cada oferta nasce das horas, custos diretos, risco de escopo e valor estratÃ©gico.</p></div>
+        <div class="section-intro"><div><p class="kicker">CONSTRUTOR DE OFERTAS</p><h2>Preço mínimo, saudável e estratégico.</h2></div><p>Cada oferta nasce das horas, custos diretos, risco de escopo e valor estratégico.</p></div>
         <div class="offer-toolbar"><button class="primary-btn" id="addOfferBtn">+ Nova oferta</button></div>
         <div class="offer-grid" id="offerGrid"></div>
         <article class="panel mix-panel">
-          <div class="panel-title"><div><span class="section-num">â—Ž</span><h3>Simulador de carteira</h3></div></div>
+          <div class="panel-title"><div><span class="section-num">◎</span><h3>Simulador de carteira</h3></div></div>
           <div id="mixRows" class="mix-rows"></div>
-          <div class="mix-results"><div><span>Faturamento projetado</span><strong id="mixRevenue">R$ 0</strong></div><div><span>Horas necessÃ¡rias</span><strong id="mixHours">0h</strong></div><div><span>Capacidade</span><strong id="mixCapacity">0%</strong></div><div><span>Resultado</span><strong id="mixResult">â€”</strong></div></div>
+          <div class="mix-results"><div><span>Faturamento projetado</span><strong id="mixRevenue">R$ 0</strong></div><div><span>Horas necessárias</span><strong id="mixHours">0h</strong></div><div><span>Capacidade</span><strong id="mixCapacity">0%</strong></div><div><span>Resultado</span><strong id="mixResult">—</strong></div></div>
         </article>
       </section>
 
       <section class="view" id="view-clientes">
-        <div class="section-intro"><div><p class="kicker">RENTABILIDADE REAL</p><h2>Quem sustenta e quem drena sua empresa?</h2></div><p>Cadastre o pacote atual e veja, na hora, quanto separar para investimento, prÃ³-labore e caixa.</p></div>
+        <div class="section-intro"><div><p class="kicker">RENTABILIDADE REAL</p><h2>Quem sustenta e quem drena sua empresa?</h2></div><p>Cadastre o pacote atual e veja, na hora, quanto separar para investimento, pró-labore e caixa.</p></div>
         <article class="panel form-panel compact-form">
           <div class="panel-title"><div><span class="section-num">+</span><h3 id="addClientTitle">Adicionar cliente</h3></div></div>
           <form id="clientForm" class="inline-form">
@@ -187,17 +351,17 @@ Total output lines: 422
           </form>
         </article>
         <div class="client-list" id="clientList"></div>
-        <div class="empty-state" id="clientEmpty"><div>â—Ž</div><h3 id="emptyClientsTitle">Nenhum cliente cadastrado</h3><p>Adicione o primeiro registro para descobrir a rentabilidade real.</p></div>
+        <div class="empty-state" id="clientEmpty"><div>◎</div><h3 id="emptyClientsTitle">Nenhum cliente cadastrado</h3><p>Adicione o primeiro registro para descobrir a rentabilidade real.</p></div>
       </section>
 
       <section class="view" id="view-recebimentos">
-        <div class="section-intro"><div><p class="kicker">DINHEIRO COM DESTINO</p><h2>Cada recebimento jÃ¡ entra organizado.</h2></div><p>Primeiro sÃ£o separados imposto e custo direto. Depois, o lÃ­quido segue sua regra.</p></div>
+        <div class="section-intro"><div><p class="kicker">DINHEIRO COM DESTINO</p><h2>Cada recebimento já entra organizado.</h2></div><p>Primeiro são separados imposto e custo direto. Depois, o líquido segue sua regra.</p></div>
         <div class="two-col receipt-layout">
           <article class="panel form-panel">
             <div class="panel-title"><div><span class="section-num">01</span><h3>Novo recebimento</h3></div></div>
             <form id="receiptForm" class="stack-form">
               <div class="form-grid two">
-                <label>Origem / cliente<input required name="source" placeholder="Ex.: Plano de NegÃ³cios â€” Bruna"></label>
+                <label>Origem / cliente<input required name="source" placeholder="Ex.: Plano de Negócios — Bruna"></label>
                 <label>Data<input required name="date" type="date"></label>
                 <label>Valor recebido<div class="money-input"><b>R$</b><input required type="number" min="0" step="0.01" name="gross" placeholder="0"></div></label>
                 <label>Custo direto deste recebimento<div class="money-input"><b>R$</b><input type="number" min="0" step="0.01" name="directCost" placeholder="0"></div></label>
@@ -209,7 +373,7 @@ Total output lines: 422
             <div class="panel-title"><div><span class="section-num">02</span><h3>Sua regra</h3></div><span class="total-badge" id="splitTotal">100%</span></div>
             <div class="split-inputs">
               <label><i class="invest"></i><span>Investimento</span><div class="percent-input"><input type="number" min="0" max="100" data-split="invest" value="30"><b>%</b></div></label>
-              <label><i class="prolabore"></i><span>PrÃ³-labore</span><div class="percent-input"><input type="number" min="0" max="100" data-split="prolabore" value="30"><b>%</b></div></label>
+              <label><i class="prolabore"></i><span>Pró-labore</span><div class="percent-input"><input type="number" min="0" max="100" data-split="prolabore" value="30"><b>%</b></div></label>
               <label><i class="cash"></i><span>Caixa</span><div class="percent-input"><input type="number" min="0" max="100" data-split="cash" value="40"><b>%</b></div></label>
             </div>
             <p class="small-note">A soma precisa ser 100%. A regra fica separada para cada empresa.</p>
@@ -219,28 +383,28 @@ Total output lines: 422
           <div><span>Total recebido</span><strong id="receiptGrossTotal">R$ 0</strong></div>
           <div><span>Impostos reservados</span><strong id="receiptTaxTotal">R$ 0</strong></div>
           <div><span>Para investimento</span><strong id="receiptInvestTotal">R$ 0</strong></div>
-          <div><span>Para prÃ³-labore</span><strong id="receiptProlaboreTotal">R$ 0</strong></div>
+          <div><span>Para pró-labore</span><strong id="receiptProlaboreTotal">R$ 0</strong></div>
           <div><span>Para caixa</span><strong id="receiptCashTotal">R$ 0</strong></div>
         </div>
         <div class="receipt-list" id="receiptList"></div>
-        <div class="empty-state" id="receiptEmpty"><div>â†—</div><h3>Nenhum recebimento registrado</h3><p>Quando um pagamento entrar, registre aqui para saber exatamente quanto separar.</p></div>
+        <div class="empty-state" id="receiptEmpty"><div>↗</div><h3>Nenhum recebimento registrado</h3><p>Quando um pagamento entrar, registre aqui para saber exatamente quanto separar.</p></div>
       </section>
     </main>
   </div>
 
   <div class="modal-backdrop" id="offerModal" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="offerModalTitle">
-      <button class="modal-close" type="button" id="closeOfferModal" aria-label="Fechar">Ã—</button>
+      <button class="modal-close" type="button" id="closeOfferModal" aria-label="Fechar">×</button>
       <p class="kicker">OFERTA</p><h2 id="offerModalTitle">Nova oferta</h2>
       <form id="offerForm" class="stack-form">
         <input type="hidden" name="id">
-        <label>Nome da oferta<input required name="name" placeholder="Ex.: Plano de NegÃ³cios"></label>
-        <label>O que estÃ¡ incluso<textarea name="deliverables" rows="4" placeholder="Entregas, reuniÃµes, suporte, revisÃµes..."></textarea></label>
+        <label>Nome da oferta<input required name="name" placeholder="Ex.: Plano de Negócios"></label>
+        <label>O que está incluso<textarea name="deliverables" rows="4" placeholder="Entregas, reuniões, suporte, revisões..."></textarea></label>
         <div class="form-grid two">
-          <label>Horas por cliente/mÃªs<div class="unit-input"><input required type="number" min="0" step="0.5" name="hours" placeholder="0"><b>h</b></div></label>
+          <label>Horas por cliente/mês<div class="unit-input"><input required type="number" min="0" step="0.5" name="hours" placeholder="0"><b>h</b></div></label>
           <label>Custo direto por cliente<div class="money-input"><b>R$</b><input type="number" min="0" step="0.01" name="directCost" placeholder="0"></div></label>
           <label>Risco de escopo<div class="percent-input"><input type="number" min="0" max="100" name="risk" value="10"><b>%</b></div></label>
-          <label>Valor estratÃ©gico adicional<div class="percent-input"><input type="number" min="0" max="200" name="premium" value="20"><b>%</b></div></label>
+          <label>Valor estratégico adicional<div class="percent-input"><input type="number" min="0" max="200" name="premium" value="20"><b>%</b></div></label>
         </div>
         <button class="primary-btn" type="submit">Salvar oferta</button>
       </form>
@@ -248,11 +412,10 @@ Total output lines: 422
   </div>
 
   <div class="toast" id="toast" role="status"></div>
-  <iframe id="cloudTransport" name="cloudTransport" hidden title="SincronizaÃ§Ã£o segura"></iframe>
+  <iframe id="cloudTransport" name="cloudTransport" hidden title="Sincronização segura"></iframe>
   <script>window.addEventListener('error',function(e){var el=document.getElementById('loginError');if(el)el.textContent='Falha ao iniciar: '+e.message;});</script>
   <script src="app.js?v=20261207-6" onload="window.APP_LOADED=true" onerror="document.getElementById('loginError').textContent='Falha ao baixar o sistema.'"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </body>
 </html>
-
 
