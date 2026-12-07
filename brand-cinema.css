@@ -1,0 +1,154 @@
+:root {
+  --bg: #09090a;
+  --surface: #121214;
+  --surface-2: #1b1b1d;
+  --line: #38383b;
+  --text: #f4f4f4;
+  --muted: #a5a5a8;
+  --accent: #d9d9db;
+  --accent-2: #99999d;
+  --cyan: #c2c2c4;
+  --gold: #d7d7d9;
+  --ok: #b9c2bc;
+  --sidebar: 264px;
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 78% -12%, rgba(255,255,255,.075), transparent 43%),
+    radial-gradient(ellipse at 7% 92%, rgba(255,255,255,.035), transparent 38%),
+    linear-gradient(145deg, #09090a 0%, #111113 53%, #09090a 100%);
+}
+
+.app-shell { isolation: isolate; position: relative; }
+.app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 78% 12%, rgba(255,255,255,.045), transparent 42%);
+}
+
+.sidebar {
+  background: rgba(10,10,11,.94);
+  border-right-color: #303033;
+  box-shadow: 12px 0 60px rgba(0,0,0,.16);
+}
+.brand { padding-bottom: 30px; }
+.brand-mark,
+.cloud-mark {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #151516;
+  border: 1px solid #4a4a4d;
+  box-shadow: 0 0 34px rgba(255,255,255,.075), inset 0 1px rgba(255,255,255,.09);
+}
+.brand-mark { padding: 3px; }
+.cloud-mark { padding: 7px; }
+.brand-mark img,
+.cloud-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1) invert(1);
+  mix-blend-mode: screen;
+}
+
+.business-switch { background: #151516; border-color: #38383b; }
+.business-btn.active { background: #29292b; }
+.business-dot.oficina,
+.business-dot.diva { background: #c6c6c8; box-shadow: 0 0 10px rgba(255,255,255,.22); }
+.nav-item:hover,
+.nav-item.active { background: rgba(255,255,255,.065); color: #fff; }
+.nav-item.active { box-shadow: inset 2px 0 #dedee0; }
+.eyebrow,
+.kicker,
+.text-btn,
+.section-num { color: #d2d2d4; }
+.topbar { background: rgba(10,10,11,.86); border-bottom-color: #333336; }
+.metric-card,
+.panel,
+.offer-card,
+.client-row,
+.receipt-row {
+  border-color: #353538;
+  box-shadow: 0 16px 42px rgba(0,0,0,.14), inset 0 1px rgba(255,255,255,.018);
+}
+.metric-card.primary {
+  background: linear-gradient(145deg, #242426, #141416 74%);
+  border-color: #555558;
+}
+.metric-card.primary strong { color: #f4f4f5; }
+.section-num { border-color: #555558; }
+.ghost-btn:hover { border-color: #767679; background: #202022; }
+
+#cloudApp {
+  position: fixed;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 76% 12%, rgba(255,255,255,.11), transparent 36%),
+    radial-gradient(ellipse at 15% 88%, rgba(255,255,255,.055), transparent 35%),
+    linear-gradient(145deg, #080809 0%, #121214 54%, #09090a 100%);
+}
+#cloudApp::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(76vw, 760px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 50%;
+  box-shadow: 0 0 0 52px rgba(255,255,255,.014), 0 0 0 108px rgba(255,255,255,.01), 0 0 120px rgba(255,255,255,.04);
+  animation: devil-precifica-orbit 34s ease-in-out infinite alternate;
+}
+#cloudApp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .16;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.018) 4px);
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 88%);
+}
+.cloud-card {
+  position: relative;
+  z-index: 1;
+  width: min(500px, 100%);
+  padding: 48px 44px 42px;
+  border-color: #47474a;
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(25,25,27,.97), rgba(12,12,13,.97));
+  box-shadow: 0 38px 110px rgba(0,0,0,.58), 0 0 70px rgba(255,255,255,.045), inset 0 1px rgba(255,255,255,.08);
+  backdrop-filter: blur(22px);
+}
+.cloud-mark {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 22px;
+  border-radius: 20px;
+}
+.cloud-card h1 { letter-spacing: -.045em; }
+.cloud-card p { color: #b7b7ba; }
+.cloud-card small { color: #929296; }
+#loginError { color: #f0a2a2; }
+
+@keyframes devil-precifica-orbit {
+  from { transform: translate3d(-2.5%, -1.5%, 0) scale(.98); }
+  to { transform: translate3d(2.5%, 1.5%, 0) scale(1.02); }
+}
+
+@media (max-width: 600px) {
+  #cloudApp { padding: 20px; }
+  .cloud-card { padding: 38px 26px 32px; border-radius: 24px; }
+  #cloudApp::before { width: min(120vw, 620px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cloudApp::before { animation: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
